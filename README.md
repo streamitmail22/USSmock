@@ -25,9 +25,9 @@ Open the [framing tool](https://streamitmail22.github.io/USSmock/Image-framing.h
 
 The live preview measures the selected image's frame on the published page. Try **This window**, a screen preset or custom dimensions. The site fills the frame around your subject and shifts the view near the edges to avoid gaps. This can hide additional parts of the crop. Text and shading appear on the site.
 
-- Choose **Copy crop** and paste into **Crop** under **Image framing** or **Cover framing** in Pages CMS. The four values are percentages trimmed from the left, top, right and bottom. Keep at least 5% of each dimension. A blank crop uses the full source.
-- Enter **Subject X**, **Subject Y** and **Zoom** (100 to 300) and save in Pages CMS. The subject coordinates are percentages of the original from the left and top. The tool only previews edits and never rewrites the source file.
-- At widths up to 575 CSS pixels the site uses any phone overrides. Leave phone fields blank to inherit the desktop values. To revert a separate phone crop, choose **Use desktop** in the tool and clear the phone fields in the CMS. Save before switching pages or closing the tool.
+- Click **Copy settings** once. Open the page in Pages CMS and paste the complete code into the **framing code** field under the matching image. Save the page. Clearing the field restores the template defaults.
+- The same code contains any phone override. At widths up to 575 CSS pixels the site uses the phone settings when present. To revert to automatic framing, choose **Use desktop** in the phone preview, then copy and save the updated code.
+- The tool previews edits and never changes the source file. Save before switching pages or closing the tool.
 - For **Apply to USS**, Full photo follows the photo proportions. Tall and Short use banner frames. Adjust the shading to keep white text readable.
 - For **Become a Sponsor**, the donation and email links stay underlined. Set each link effect to Raised, Outline or Plain.
 

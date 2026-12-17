@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const { read, visible, clamp } = photoFraming;
+  const { read, encode, visible, clamp } = photoFraming;
   const page = $('page'), choice = $('choice'), screen = $('screenSize'), measure = $('measure');
   const canvas = $('canvas'), crop = $('crop'), photo = $('photo'), subject = $('subject');
   const result = $('result'), sample = $('sample'), zoom = $('zoom');
@@ -11,8 +11,6 @@
   const active = () => mobile && draft().phone || draft().desktop;
   const pixels = n => n+'px';
   const round = n => Math.round(n*10)/10;
-  const toTrim = s => [s.left, s.top, s.right, s.bottom].join(', ');
-
   function resizeScreen() {
     const custom = screen.value === 'custom';
     document.querySelector('.custom').hidden = !custom;
@@ -22,7 +20,7 @@
     [measure.width, measure.height] = size;
     mobile = size[0] <= 575;
     $('mode').textContent = mobile ? 'Phone' : 'Desktop';
-    $('fields').textContent = mobile ? 'Phone settings' : 'Desktop settings';
+    $('fields').textContent = mobile ? 'Phone values' : 'Desktop values';
     if (ready) draw();
   }
 
@@ -33,7 +31,7 @@
     $('status').textContent = message;
     crop.hidden = photo.hidden = subject.hidden = $('window').hidden = $('inherit').hidden = true;
     $('reset').disabled = $('tools').disabled = $('copy').disabled = true;
-    for (const id of ['trim','x','y','scale','zoomValue','hint','size']) $(id).textContent = '';
+    for (const id of ['code','x','y','scale','zoomValue','hint','size']) $(id).textContent = '';
   }
 
   function loadPage() {
@@ -41,7 +39,7 @@
     images = [];
     choice.replaceChildren();
     $('cms').href = 'https://app.pagescms.org/github/streamitmail22/USSmock/main/file/' + page.value;
-    measure.src = page.selectedOptions[0].dataset.path + '.html';
+    measure.src = page.selectedOptions[0].dataset.path + '.html?framing=4';
   }
 
   // Use a script-free copy of the page to measure real frame sizes, including responsive layout.
@@ -56,16 +54,11 @@
     selectPhoto();
   };
 
-  function published(img) {
-    const desktop = read(img), phone = read(img,true);
-    return { desktop, phone:Object.keys(phone).some(k => phone[k] !== desktop[k]) ? phone : null };
-  }
-
   function selectPhoto() {
     const img = current();
     if (!img) return;
     hide('Loading photo...');
-    if (!drafts.has(img)) drafts.set(img, published(img));
+    if (!drafts.has(img)) drafts.set(img, read(img));
     img.loading = 'eager';
     photo.alt = img.alt || img.dataset.frame;
     sample.src = photo.src = img.src;
@@ -124,15 +117,15 @@
     $('height').value = h;
     zoom.value = s.zoom;
     $('zoomValue').value = s.zoom+'%';
-    $('trim').value = toTrim(s);
-    $('copy').textContent = 'Copy crop';
+    $('code').value = encode(draft());
+    $('copy').textContent = 'Copy settings';
     $('x').value = s.x;
     $('y').value = s.y;
     $('scale').value = s.zoom;
     $('inherit').hidden = !mobile || !draft().phone;
-    $('hint').textContent = mobile && !draft().phone
-      ? 'Using desktop settings. Edit here to create a phone crop, or leave phone fields blank in Pages CMS.'
-      : 'Enter these values in the '+(mobile ? 'phone' : 'desktop')+' fields in Pages CMS and save there. This preview is temporary.';
+    $('hint').textContent = draft().phone
+      ? 'This code includes your desktop and phone edits.'
+      : 'This code applies to all screens. You can add a phone override in the phone preview.';
   }
 
   function update(s) {
@@ -204,17 +197,19 @@
   zoom.oninput = () => update({...active(),zoom:+zoom.value});
   $('reset').onclick = () => {
     const key = mobile ? 'phone' : 'desktop';
-    draft()[key] = published(current())[key];
+    draft()[key] = read(current())[key];
     draw();
   };
   $('inherit').onclick = () => { draft().phone = null; draw(); };
   $('copy').onclick = async () => {
+    const code = $('code').value;
     try {
-      await navigator.clipboard.writeText($('trim').value);
-      $('copy').textContent = 'Copied';
+      await navigator.clipboard.writeText(code);
+      if ($('code').value === code) $('copy').textContent = 'Settings copied';
     } catch {
+      if ($('code').value !== code) return;
       const range = document.createRange();
-      range.selectNodeContents($('trim'));
+      range.selectNodeContents($('code'));
       window.getSelection().removeAllRanges();
       window.getSelection().addRange(range);
       $('copy').textContent = 'Select & copy';

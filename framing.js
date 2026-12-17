@@ -3,14 +3,31 @@ const photoFraming = (() => {
   const phone = window.matchMedia('(max-width: 575px)');
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
-  function read(img, mobile = false) {
-    const input = (mobile && img.dataset.phoneCrop || img.dataset.crop || '').trim();
-    let trim = input.split(/[ ,]+/).map(Number);
-    if (trim.length !== 4 || trim.some(n => !Number.isFinite(n) || n < 0) ||
-        trim[0]+trim[2] > 95.00001 || trim[1]+trim[3] > 95.00001) trim = [0,0,0,0];
-    const [left, top, right, bottom] = trim;
-    const value = key => parseFloat(img.style.getPropertyValue((mobile ? '--phone-' : '--') + key));
-    return { left, top, right, bottom, x:value('x'), y:value('y'), zoom:Math.round(value('zoom')*100) };
+  // Each group holds left, top, right, bottom, subject X, subject Y and zoom.
+  // A missing second group means phone framing follows desktop edits.
+  const pack = s => [s.left,s.top,s.right,s.bottom,s.x,s.y,s.zoom].join(',');
+  function encode({ desktop, phone }) {
+    return phone ? pack(desktop)+' | '+pack(phone) : pack(desktop);
+  }
+
+  function unpack(group) {
+    const parts = group.split(',').map(v => v.trim());
+    if (parts.length !== 7 || !parts.every(v => /^\d{1,3}(\.\d+)?$/.test(v))) return null;
+    const [left,top,right,bottom,x,y,zoom] = parts.map(Number);
+    if (left+right > 95.00001 || top+bottom > 95.00001 ||
+        x > 100 || y > 100 || zoom < 100 || zoom > 300) return null;
+    return { left,top,right,bottom,x,y,zoom };
+  }
+
+  function read(img) {
+    const parts = (img.dataset.framing || '').split('|');
+    const fallback = key => parseFloat(img.style.getPropertyValue(key) || '50');
+    const desktop = parts.length <= 2 && unpack(parts[0]);
+    if (!desktop) return {
+      desktop:{left:0,top:0,right:0,bottom:0,x:fallback('--x'),y:fallback('--y'),zoom:100},
+      phone:null
+    };
+    return { desktop, phone:parts.length === 2 ? unpack(parts[1]) : null };
   }
 
   // Find the largest rectangle inside the crop with the actual frame's proportions.
@@ -30,7 +47,9 @@ const photoFraming = (() => {
 
   function apply(img) {
     if (!img.naturalWidth || !img.clientHeight || !img.clientWidth) return;
-    const area = visible(img.naturalWidth/img.naturalHeight, img.clientWidth/img.clientHeight, read(img,phone.matches));
+    const settings = read(img);
+    const area = visible(img.naturalWidth/img.naturalHeight, img.clientWidth/img.clientHeight,
+      (phone.matches && settings.phone) || settings.desktop);
     // CSS cover crops first. Scaling around the same point preserves the requested offset.
     const position = (start, size) => (size >= 99.99999 ? 50 : clamp(100*start/(100-size),0,100)) + '%';
     img.style.setProperty('--focus', position(area.left, area.w)+' '+position(area.top, area.h));
@@ -45,5 +64,5 @@ const photoFraming = (() => {
     apply(img);
   });
   phone.addEventListener('change', () => images.forEach(apply));
-  return { read, visible, clamp };
+  return { read, encode, visible, clamp };
 })();

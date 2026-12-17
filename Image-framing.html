@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Image framing · University Soaring Society</title>
-  <link rel="stylesheet" href="image-framing.css?v=3">
-  <script src="framing.js?v=2" defer></script>
-  <script src="image-framing.js?v=3" defer></script>
+  <link rel="stylesheet" href="image-framing.css?v=4">
+  <script src="framing.js?v=4" defer></script>
+  <script src="image-framing.js?v=4" defer></script>
 </head>
 <body>
   <main>
@@ -72,13 +72,17 @@
         </section>
         <section class="values">
           <div class="heading"><h2 id="fields">CMS settings</h2><button id="inherit" hidden>Use desktop</button></div>
-          <div class="copy"><div>Crop<output id="trim"></output></div><button id="copy" disabled>Copy crop</button></div>
           <div class="numbers">
             <div>Subject X<output id="x"></output></div>
             <div>Subject Y<output id="y"></output></div>
             <div>Zoom<output id="scale"></output></div>
           </div>
-          <p id="hint"></p>
+          <div class="copy">
+            <strong>Pages CMS framing code</strong>
+            <output id="code"></output>
+            <button id="copy" disabled aria-live="polite">Copy settings</button>
+          </div>
+          <p><span id="hint"></span> Paste it into the framing code field under the image in Pages CMS and save.</p>
         </section>
       </aside>
     </div>
