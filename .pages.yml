@@ -29,20 +29,19 @@ components:
   framing:
     label: Image framing
     type: object
-    description: "Optional. Preview by dragging at https://streamitmail22.github.io/USSmock/Image-framing.html and enter the values here. Leave phone values blank to match desktop."
+    description: "Try https://streamitmail22.github.io/USSmock/Image-framing.html first. Photos fill the available space around your subject. Blank phone settings inherit desktop."
     fields:
-      - name: fit
-        label: Fit inside frame
-        type: select
-        description: Fill crops the edges. Fit shows the whole photo and may leave space around it.
-        options:
-          values: [Fill, Fit]
-      - { name: zoom, label: Zoom (100 is original), type: number, options: { min: 50, max: 300 } }
-      - { name: x, label: Horizontal (0 left to 100 right), type: number, options: { min: 0, max: 100 } }
-      - { name: y, label: Vertical (0 top to 100 bottom), type: number, options: { min: 0, max: 100 } }
-      - { name: phoneZoom, label: Phone zoom (50 to 300), type: number, options: { min: 50, max: 300 } }
-      - { name: phoneX, label: Phone horizontal (0 to 100), type: number, options: { min: 0, max: 100 } }
-      - { name: phoneY, label: Phone vertical (0 to 100), type: number, options: { min: 0, max: 100 } }
+      - name: crop
+        label: Crop
+        type: string
+        description: "Paste the crop from the tool, or leave blank for the full photo. Values are percentages trimmed from left, top, right and bottom."
+      - { name: x, label: Subject X (0 left to 100 right), type: number, options: { min: 0, max: 100 } }
+      - { name: y, label: Subject Y (0 top to 100 bottom), type: number, options: { min: 0, max: 100 } }
+      - { name: zoom, label: Zoom (100 to 300), type: number, options: { min: 100, max: 300 } }
+      - { name: phoneCrop, label: Phone crop, type: string }
+      - { name: phoneX, label: Phone subject X, type: number, options: { min: 0, max: 100 } }
+      - { name: phoneY, label: Phone subject Y, type: number, options: { min: 0, max: 100 } }
+      - { name: phoneZoom, label: Phone zoom (100 to 300), type: number, options: { min: 100, max: 300 } }
   galleryItem:
     type: object
     fields:

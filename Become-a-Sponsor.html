@@ -60,7 +60,7 @@ layout: null
                 </div>
               {% endif %}
               {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
-              <span class="uss-frame"><img {% include frame.html settings=sponsor.framing label=sponsor.name fit="contain" %} src="{{ sponsor.logo | remove_first: '/' | escape }}" alt="{{ sponsor.name | escape }}"></span>
+              <span class="uss-frame"><img {% include frame.html settings=sponsor.framing label=sponsor.name %} src="{{ sponsor.logo | remove_first: '/' | escape }}" alt="{{ sponsor.name | escape }}"></span>
               {% if scheme == "https://" %}</a>{% endif %}
             </div>
           {% endfor %}

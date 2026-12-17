@@ -21,11 +21,13 @@ This public repository hosts the USS preview. Save edits on `main` to update the
 
 In **Home and FAQs**, open **Home gallery**. Add a photo and image description per tile, drag items to reorder or remove a tile to hide it. An empty list hides the strip. The Photos page has its own lists.
 
-Use the [framing preview](https://streamitmail22.github.io/USSmock/Image-framing.html) to select a published image and screen size. Drag one of the four white bars to resize the crop box, then drag the centre to move it. The box matches the website frame. Choose **Preview crop** to see the result. Enter the fit and the three displayed values in **Image framing** or **Cover framing** in Pages CMS. Take note of the values before switching images or screens, which reloads published settings. The preview shows the photo area only. Text and shading appear on the site.
+Open the [framing tool](https://streamitmail22.github.io/USSmock/Image-framing.html) and choose a published image. Each white bar crops one edge. Drag inside the crop to move it, or set its width and height as percentages of the original. Click your subject or drag the blue target. Use Zoom to enlarge the image without changing the crop.
 
-- **Fill** crops to the frame. **Fit** shows the entire image at 100% zoom, possibly with empty space. Logos default to Fit and photos to Fill.
-- **Zoom** runs from 50 to 300 percent. Horizontal and vertical position run from 0 (left or top) to 100 (right or bottom). A position only changes the picture when there is room to move on that axis.
-- Phone values apply up to 575 pixels wide. Leave them blank to inherit the desktop values. The source file stays intact.
+The live preview measures the selected image's frame on the published page. Try **This window**, a screen preset or custom dimensions. The site fills the frame around your subject and shifts the view near the edges to avoid gaps. This can hide additional parts of the crop. Text and shading appear on the site.
+
+- Choose **Copy crop** and paste into **Crop** under **Image framing** or **Cover framing** in Pages CMS. The four values are percentages trimmed from the left, top, right and bottom. Keep at least 5% of each dimension. A blank crop uses the full source.
+- Enter **Subject X**, **Subject Y** and **Zoom** (100 to 300) and save in Pages CMS. The subject coordinates are percentages of the original from the left and top. The tool only previews edits and never rewrites the source file.
+- At widths up to 575 CSS pixels the site uses any phone overrides. Leave phone fields blank to inherit the desktop values. To revert a separate phone crop, choose **Use desktop** in the tool and clear the phone fields in the CMS. Save before switching pages or closing the tool.
 - For **Apply to USS**, Full photo follows the photo proportions. Tall and Short use banner frames. Adjust the shading to keep white text readable.
 - For **Become a Sponsor**, the donation and email links stay underlined. Set each link effect to Raised, Outline or Plain.
 

@@ -44,7 +44,13 @@
 .uss-featured { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; }
 .uss-sponsor { overflow-wrap: anywhere; }
 .uss-sponsor a:has(.uss-frame) { display: block; }
-.uss-sponsor .uss-frame { height: clamp(150px, 17vw, 280px); }
+.uss-sponsor .uss-frame { width: fit-content; max-width: 100%; margin: auto; }
+.uss-sponsor .uss-frame img[data-frame] {
+  width: auto;
+  height: auto;
+  max-height: clamp(150px, 17vw, 280px);
+  max-width: 100%;
+}
 .uss-sponsor:not(.uss-featured):last-child:nth-child(even) { grid-column: 1 / -1; }
 #sec-b039 h1 { margin: 50px auto; overflow-wrap: anywhere; }
 @media (max-width: 767px) {

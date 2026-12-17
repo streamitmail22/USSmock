@@ -3,13 +3,11 @@
   The default focal point is centred unless a template supplies a vertical position.
 {%- endcomment -%}
 {%- assign frame = include.settings -%}
-{%- assign frame_fit = include.fit | default: 'cover' -%}
-{%- if frame.fit == 'Fit' -%}{%- assign frame_fit = 'contain' -%}
-{%- elsif frame.fit == 'Fill' -%}{%- assign frame_fit = 'cover' -%}{%- endif -%}
 {%- assign fx = frame.x | default: include.x | default: 50 | plus: 0 | at_least: 0 | at_most: 100 -%}
 {%- assign fy = frame.y | default: include.y | default: 50 | plus: 0 | at_least: 0 | at_most: 100 -%}
-{%- assign zoom = frame.zoom | default: 100 | plus: 0 | at_least: 50 | at_most: 300 -%}
-data-frame="{{ include.label | escape }}" style="--fit:{{ frame_fit }};--x:{{ fx }}%;--y:{{ fy }}%;--zoom:{{ zoom | divided_by: 100.0 }};
+{%- assign zoom = frame.zoom | default: 100 | plus: 0 | at_least: 100 | at_most: 300 -%}
+data-frame="{{ include.label | escape }}" data-crop="{{ frame.crop | escape }}" data-phone-crop="{{ frame.phoneCrop | escape }}"
+style="--x:{{ fx }}%;--y:{{ fy }}%;--zoom:{{ zoom | divided_by: 100.0 }};
 --phone-x:{{ frame.phoneX | default: fx | plus: 0 | at_least: 0 | at_most: 100 }}%;
 --phone-y:{{ frame.phoneY | default: fy | plus: 0 | at_least: 0 | at_most: 100 }}%;
---phone-zoom:{{ frame.phoneZoom | default: zoom | plus: 0 | at_least: 50 | at_most: 300 | divided_by: 100.0 }};"
+--phone-zoom:{{ frame.phoneZoom | default: zoom | plus: 0 | at_least: 100 | at_most: 300 | divided_by: 100.0 }};"

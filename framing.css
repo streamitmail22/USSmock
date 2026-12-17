@@ -7,7 +7,7 @@
 body img[data-frame] {
   --focus: var(--x) var(--y);
   display: block;
-  object-fit: var(--fit) !important;
+  object-fit: cover !important;
   object-position: var(--focus) !important;
   transform-origin: var(--focus);
   scale: var(--zoom);
