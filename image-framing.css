@@ -35,8 +35,8 @@ button:not(.edge):hover,a:hover { filter:brightness(1.2) }
 .edge { position:absolute; background:none; border:0; padding:0; display:grid; place-items:center; touch-action:none }
 .edge::after { content:""; background:white; border-radius:8px; box-shadow:0 1px 5px #000b }
 .edge:is(:hover,:focus-visible,:active)::after { background:var(--accent) }
-[data-edge=left],[data-edge=right] { width:34px; height:75%; top:12.5%; cursor:ew-resize }
-[data-edge=top],[data-edge=bottom] { height:34px; width:75%; left:12.5%; cursor:ns-resize }
+[data-edge=left],[data-edge=right] { width:34px; height:min(75%,76px); top:var(--grip); transform:translateY(-50%); cursor:ew-resize }
+[data-edge=top],[data-edge=bottom] { height:34px; width:min(75%,76px); left:var(--grip); transform:translateX(-50%); cursor:ns-resize }
 [data-edge=left] { left:-17px }
 [data-edge=right] { right:-17px }
 [data-edge=top] { top:-17px }

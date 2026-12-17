@@ -109,6 +109,16 @@
     place(crop, ox+width*s.left/100, oy+height*s.top/100, width*w/100, height*h/100);
     subject.style.left = pixels(ox+width*s.x/100);
     subject.style.top = pixels(oy+height*s.y/100);
+    // If the subject sits on a handle, slide that grip along its own edge.
+    const cx = (s.x-s.left-w/2)*width/100, cy = (s.y-s.top-h/2)*height/100;
+    for (const bar of crop.querySelectorAll('.edge')) {
+      const side = bar.dataset.edge;
+      const vertical = side === 'left' || side === 'right';
+      const distance = { left:s.x-s.left, right:100-s.right-s.x, top:s.y-s.top, bottom:100-s.bottom-s.y };
+      const along = vertical ? cy : cx;
+      const overlap = distance[side]*(vertical ? width : height)/100 < 24 && Math.abs(along) < 43;
+      bar.style.setProperty('--grip', overlap ? (along >= 0 ? '23%' : '77%') : '50%');
+    }
     preview(s,ratio);
     $('width').value = w;
     $('height').value = h;
@@ -127,8 +137,8 @@
 
   function update(s) {
     // Keep the focal point in the crop. Moving a bar never changes another bar or zoom.
-    s.x = round(clamp(s.x, s.left, 100-s.right));
-    s.y = round(clamp(s.y, s.top, 100-s.bottom));
+    s.x = clamp(Math.round(s.x), Math.ceil(s.left), Math.floor(100-s.right));
+    s.y = clamp(Math.round(s.y), Math.ceil(s.top), Math.floor(100-s.bottom));
     draft()[mobile ? 'phone' : 'desktop'] = s;
     draw();
   }
