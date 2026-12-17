@@ -23,6 +23,8 @@ In **Home and FAQs**, open **Home gallery**. Add a photo and image description p
 
 Open the [framing tool](https://streamitmail22.github.io/USSmock/Image-framing.html) and choose a published image. Each white bar crops one edge. Drag inside the crop to move it, or set its width and height as percentages of the original. Click your subject or drag the blue target. Use Zoom to enlarge the image without changing the crop.
 
+The four percentages above the photo are the amounts removed from the left, top, right and bottom. These are the first four numbers in the framing code. **Exact crop** shows just this selection, before zoom or Fill. **Website** shows the final framing. The Apply page in Full photo mode and free-height group photos follow the cropped proportions.
+
 The live preview measures the selected image's frame on the published page. Try **This window**, a screen preset or custom dimensions. The site fills the frame around your subject and shifts the view near the edges to avoid gaps. This can hide additional parts of the crop. Text and shading appear on the site.
 
 - Click **Copy settings** once. Open the page in Pages CMS and paste the complete code into the **framing code** field under the matching image. Save the page. Clearing the field restores the template defaults.

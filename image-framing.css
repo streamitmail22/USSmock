@@ -22,6 +22,16 @@ button:not(.edge):hover,a:hover { filter:brightness(1.2) }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 .editor { display:flex; flex-direction:column }
 #canvas,#result { position:relative; border-radius:10px; background:#080d14; overflow:hidden; display:grid; place-items:center }
+aside { align-content:start }
+.trims { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 12px }
+.trims div { padding:7px 10px; border-radius:8px; background:#0d1622; color:var(--muted); font-size:13px }
+.trims output { margin-left:8px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums }
+.trims .active { box-shadow:inset 0 0 0 1px var(--accent); background:#13344b }
+.views { display:flex; margin-bottom:10px; gap:6px }
+.views button { flex:1; padding:6px }
+.views [aria-pressed=true] { background:#18394e; color:var(--accent); border-color:var(--accent) }
+.legend, #explanation { color:var(--muted); font-size:12px }
+#explanation { min-height:2.9em; margin-top:4px; text-align:center }
 #canvas { flex:1; min-height:clamp(330px,48vh,650px) }
 #photo,#crop,#subject,#sample { position:absolute; user-select:none; -webkit-user-select:none }
 #photo,#sample { pointer-events:none }
@@ -35,14 +45,14 @@ button:not(.edge):hover,a:hover { filter:brightness(1.2) }
 .edge { position:absolute; background:none; border:0; padding:0; display:grid; place-items:center; touch-action:none }
 .edge::after { content:""; background:white; border-radius:8px; box-shadow:0 1px 5px #000b }
 .edge:is(:hover,:focus-visible,:active)::after { background:var(--accent) }
-[data-edge=left],[data-edge=right] { width:34px; height:min(75%,76px); top:var(--grip); transform:translateY(-50%); cursor:ew-resize }
-[data-edge=top],[data-edge=bottom] { height:34px; width:min(75%,76px); left:var(--grip); transform:translateX(-50%); cursor:ns-resize }
+[data-edge=left],[data-edge=right] { width:34px; height:calc(100% - 20px); min-height:12px; top:50%; transform:translateY(-50%); cursor:ew-resize }
+[data-edge=top],[data-edge=bottom] { height:34px; width:calc(100% - 20px); min-width:12px; left:50%; transform:translateX(-50%); cursor:ns-resize }
 [data-edge=left] { left:-17px }
 [data-edge=right] { right:-17px }
 [data-edge=top] { top:-17px }
 [data-edge=bottom] { bottom:-17px }
-[data-edge=left]::after,[data-edge=right]::after { width:7px; height:min(100%,52px) }
-[data-edge=top]::after,[data-edge=bottom]::after { height:7px; width:min(100%,52px) }
+[data-edge=left]::after,[data-edge=right]::after { position:absolute; top:var(--grip); transform:translateY(-50%); width:7px; height:min(100%,52px) }
+[data-edge=top]::after,[data-edge=bottom]::after { position:absolute; left:var(--grip); transform:translateX(-50%); height:7px; width:min(100%,52px) }
 #subject {
   width:24px; height:24px; padding:0; transform:translate(-50%,-50%); cursor:grab; touch-action:none;
   border:2px solid #fff; border-radius:50%; box-shadow:0 1px 6px #000b;
@@ -71,6 +81,8 @@ iframe { position:fixed; left:-20000px; top:0; border:0; visibility:hidden }
   main { padding:14px }
   .sources,.workspace,aside,fieldset { gap:10px }
   .workspace { grid-template-columns:100% }
+  .trims div { text-align:center; padding:5px 1px }
+  .trims output { display:block; margin:0 }
   section { padding:12px }
   #canvas { min-height:clamp(240px,37svh,440px) }
   fieldset { grid-template-columns:70px 70px 1fr }

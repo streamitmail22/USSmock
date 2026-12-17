@@ -1,10 +1,12 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const { read, encode, visible, clamp } = photoFraming;
+  const { read, encode, visible, clamp, sizeFrame } = photoFraming;
   const page = $('page'), choice = $('choice'), screen = $('screenSize'), measure = $('measure');
   const canvas = $('canvas'), crop = $('crop'), photo = $('photo'), subject = $('subject');
   const result = $('result'), sample = $('sample'), zoom = $('zoom');
   let images = [], mobile, frame, ready = false, drag, width, height;
+  const edges = ['left','top','right','bottom'];
+  let exact = false;
   const drafts = new WeakMap();
   const current = () => images[choice.selectedIndex];
   const draft = () => drafts.get(current());
@@ -31,7 +33,7 @@
     $('status').textContent = message;
     crop.hidden = photo.hidden = subject.hidden = $('window').hidden = $('inherit').hidden = true;
     $('reset').disabled = $('tools').disabled = $('copy').disabled = true;
-    for (const id of ['code','x','y','scale','zoomValue','hint','size']) $(id).textContent = '';
+    for (const id of [...edges,'code','x','y','scale','zoomValue','hint','size','explanation']) $(id).textContent = '';
   }
 
   function loadPage() {
@@ -39,7 +41,7 @@
     images = [];
     choice.replaceChildren();
     $('cms').href = 'https://app.pagescms.org/github/streamitmail22/USSmock/main/file/' + page.value;
-    measure.src = page.selectedOptions[0].dataset.path + '.html?framing=4';
+    measure.src = page.selectedOptions[0].dataset.path + '.html?framing=5';
   }
 
   // Use a script-free copy of the page to measure real frame sizes, including responsive layout.
@@ -82,13 +84,23 @@
   }
 
   function preview(s, ratio) {
-    const aspect = frame.clientWidth/frame.clientHeight || ratio;
-    const box = visible(ratio, aspect, s);
+    sizeFrame(frame,ratio,s);
+    const selected = { left:s.left, top:s.top, w:100-s.left-s.right, h:100-s.top-s.bottom };
+    const cropAspect = ratio*selected.w/selected.h;
+    const frameAspect = frame.clientWidth/frame.clientHeight || ratio;
+    const aspect = exact ? cropAspect : frameAspect;
+    const box = exact ? selected : visible(ratio,frameAspect,s);
     const h = Math.min(result.clientHeight, result.clientWidth/aspect), w = h*aspect;
     $('window').style.width = pixels(w);
     $('window').style.height = pixels(h);
     place(sample, -box.left*w/box.w, -box.top*h/box.h, 100*w/box.w, 100*h/box.h);
-    $('size').textContent = 'Screen '+measure.width+' x '+measure.height+'   /   Frame '+frame.clientWidth+' x '+frame.clientHeight;
+    $('size').textContent = exact
+      ? 'Crop '+Math.round(photo.naturalWidth*selected.w/100)+' x '+Math.round(photo.naturalHeight*selected.h/100)+' px'
+      : 'Screen '+measure.width+' x '+measure.height+'   /   Frame '+frame.clientWidth+' x '+frame.clientHeight;
+    const fills = Math.abs(cropAspect/frameAspect-1) > .002;
+    $('explanation').textContent = exact ? 'Your four edges, before Fill and zoom.'
+      : fills ? 'Fill trims more to fit this frame. Choose Exact crop to see all four edges.'
+      : s.zoom > 100 ? 'Zoom shows part of the crop around your subject.' : 'The website shows the entire crop.';
   }
 
   function draw() {
@@ -113,6 +125,7 @@
       bar.style.setProperty('--grip', overlap ? (along >= 0 ? '23%' : '77%') : '50%');
     }
     preview(s,ratio);
+    for (const edge of edges) $(edge).value = s[edge]+'%';
     $('width').value = w;
     $('height').value = h;
     zoom.value = s.zoom;
@@ -156,9 +169,21 @@
   function target(el) {
     return el.dataset.edge || (el === subject ? 'subject' : 'box');
   }
+  function setView(showCrop) {
+    exact = showCrop;
+    $('cropView').setAttribute('aria-pressed', String(exact));
+    $('siteView').setAttribute('aria-pressed', String(!exact));
+    draw();
+  }
+  $('cropView').onclick = () => setView(true);
+  $('siteView').onclick = () => setView(false);
+  function highlight(edge) {
+    for (const side of edges) $(side).parentElement.classList.toggle('active', side === edge);
+  }
   canvas.onpointerdown = e => {
     if (!ready || !e.isPrimary || e.button !== 0 || drag || e.target === canvas) return;
     e.preventDefault();
+    highlight(e.target.dataset.edge);
     canvas.setPointerCapture(e.pointerId);
     drag = { id:e.pointerId, target:target(e.target), x:e.clientX, y:e.clientY, start:active() };
   };
@@ -174,8 +199,9 @@
     const rect = photo.getBoundingClientRect();
     update({...active(), x:(e.clientX-rect.left)*100/width, y:(e.clientY-rect.top)*100/height});
   };
-  canvas.onlostpointercapture = () => { drag = null; };
+  canvas.onlostpointercapture = () => { drag = null; highlight(null); };
   canvas.onkeydown = e => {
+    highlight(e.target.dataset.edge);
     const step = e.shiftKey ? 5 : 1;
     const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
     const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
@@ -184,6 +210,7 @@
     move(active(),target(e.target),dx,dy);
   };
 
+  canvas.onfocusout = () => highlight(null);
   function dimension(input, low, high) {
     input.onchange = () => {
       const s = {...active()}, space = round(100-clamp(+input.value,5,100));

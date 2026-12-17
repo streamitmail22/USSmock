@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Image framing · University Soaring Society</title>
-  <link rel="stylesheet" href="image-framing.css?v=4">
-  <script src="framing.js?v=4" defer></script>
-  <script src="image-framing.js?v=4" defer></script>
+  <link rel="stylesheet" href="image-framing.css?v=5">
+  <script src="framing.js?v=5" defer></script>
+  <script src="image-framing.js?v=5" defer></script>
 </head>
 <body>
   <main>
@@ -33,7 +33,13 @@
     <div class="workspace">
       <section class="editor">
         <div class="heading"><h2>Crop &amp; focus</h2><button id="reset" disabled>Reset edits</button></div>
-        <p>Drag any edge to crop. Click your subject or drag the blue target to keep it in view.</p>
+        <p>Drag a white edge to trim the photo. Click the subject to set the blue target.</p>
+        <div class="trims" aria-label="Percentage trimmed from each edge">
+          <div>Left<output id="left"></output></div>
+          <div>Top<output id="top"></output></div>
+          <div>Right<output id="right"></output></div>
+          <div>Bottom<output id="bottom"></output></div>
+        </div>
         <div id="canvas">
           <img draggable="false" id="photo" alt="" hidden>
           <div id="crop" role="group" aria-label="Move crop with arrow keys" tabindex="0" hidden>
@@ -67,8 +73,13 @@
             <label>Screen width<input type="number" id="vw" min="280" max="5120"></label>
             <label>Screen height<input type="number" id="vh" min="280" max="5120"></label>
           </div>
+          <div class="views" role="group" aria-label="Preview mode">
+            <button id="siteView" aria-pressed="true">Website</button>
+            <button id="cropView" aria-pressed="false">Exact crop</button>
+          </div>
           <div id="result"><div id="window" hidden><img id="sample" alt="Live result"></div></div>
           <div id="size"></div>
+          <div id="explanation"></div>
         </section>
         <section class="values">
           <div class="heading"><h2 id="fields">CMS settings</h2><button id="inherit" hidden>Use desktop</button></div>
@@ -79,6 +90,7 @@
           </div>
           <div class="copy">
             <strong>Pages CMS framing code</strong>
+            <span class="legend">Left, top, right, bottom, subject X, subject Y, zoom</span>
             <output id="code"></output>
             <button id="copy" disabled aria-live="polite">Copy settings</button>
           </div>

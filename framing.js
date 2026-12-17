@@ -45,11 +45,20 @@ const photoFraming = (() => {
     };
   }
 
+  // A free-height photo changes shape when trimmed. Fixed website slots still fill.
+  function sizeFrame(img, sourceRatio, s) {
+    if (!img.matches('.apply-full > .uss-frame > img, .uss-natural > img')) return;
+    const aspect = sourceRatio*(100-s.left-s.right)/(100-s.top-s.bottom);
+    img.style.aspectRatio = String(aspect);
+  }
+
   function apply(img) {
     if (!img.naturalWidth || !img.clientHeight || !img.clientWidth) return;
     const settings = read(img);
-    const area = visible(img.naturalWidth/img.naturalHeight, img.clientWidth/img.clientHeight,
-      (phone.matches && settings.phone) || settings.desktop);
+    const s = (phone.matches && settings.phone) || settings.desktop;
+    const ratio = img.naturalWidth/img.naturalHeight;
+    sizeFrame(img,ratio,s);
+    const area = visible(ratio,img.clientWidth/img.clientHeight,s);
     // CSS cover crops first. Scaling around the same point preserves the requested offset.
     const position = (start, size) => (size >= 99.99999 ? 50 : clamp(100*start/(100-size),0,100)) + '%';
     img.style.setProperty('--focus', position(area.left, area.w)+' '+position(area.top, area.h));
@@ -64,5 +73,5 @@ const photoFraming = (() => {
     apply(img);
   });
   phone.addEventListener('change', () => images.forEach(apply));
-  return { read, encode, visible, clamp };
+  return { read, encode, visible, clamp, sizeFrame };
 })();
