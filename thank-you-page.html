@@ -34,8 +34,8 @@ layout: null
     <meta property="og:title" content="Thank You Page Template">
     <meta property="og:description" content="">
     <meta property="og:type" content="website">
-  <meta data-intl-tel-input-cdn-path="intlTelInput/">    <link rel="stylesheet" href="navigation.css">
-    <script defer src="navigation.js"></script>
+  <meta data-intl-tel-input-cdn-path="intlTelInput/">    <link rel="stylesheet" href="navigation.css?v={{ site.github.build_revision }}">
+    <script defer src="navigation.js?v={{ site.github.build_revision }}"></script>
 </head>
   <body data-path-to-root="./" data-include-products="true" class="u-body u-xl-mode" data-lang="en">
     {% include navigation.html %}
