@@ -19,7 +19,9 @@
     {%- if selected_format.slant == 'italic' or selected_format.slant == 'normal' -%}font-style:{{ selected_format.slant }} !important;{%- endif -%}
     {%- if invalid == '' and hex.size == 6 -%}color:#{{ hex }} !important;{%- endif -%}
     {%- if selected_format.opacity and selected_format.opacity != '' -%}opacity:{{ selected_format.opacity | plus: 0 | at_least: 0 | at_most: 100 | divided_by: 100.0 }} !important;{%- endif -%}
-    {%- if selected_format.shadow == 'none' -%}text-shadow:none !important;{%- elsif selected_format.shadow == 'soft' -%}text-shadow:0 2px 5px #0006 !important;{%- endif -%}
+    {%- if selected_format.shadow == 'none' -%}text-shadow:none !important;{%- elsif selected_format.shadow == 'soft' -%}text-shadow:0 2px 5px #0006 !important;
+    {%- elsif selected_format.shadow == 'raised' -%}text-shadow:0 2px 1px #0009,0 4px 7px #0007 !important;
+    {%- elsif selected_format.shadow == 'outline' -%}text-shadow:-1px -1px #000b,1px -1px #000b,1px 1px #000b,-1px 1px #000b !important;{%- endif -%}
   {%- endcapture -%}
   {%- unless declarations == '' -%}style="{{ declarations }}"{%- endunless -%}
 {%- endif -%}

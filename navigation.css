@@ -34,7 +34,7 @@ body { margin: 0; }
   margin: auto;
   justify-content: space-between;
 }
-.uss-brand img { display: block; width: clamp(224px, 24vw, 334px); }
+.uss-brand img { display: block; aspect-ratio: 737 / 148; width: clamp(224px, 24vw, 334px); }
 .uss-header a {
   display: block;
   color: inherit;

@@ -141,7 +141,8 @@
   margin: 43px auto 15px;
 }
 .uss-contributors figure { margin: 0; padding: clamp(16px, 2.2vw, 30px); }
-.uss-contributors img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.uss-contributors .uss-frame { aspect-ratio: 3 / 4; }
+.uss-contributors .uss-frame img { position: absolute; inset: 0; }
 .uss-contributors h5 { margin: 24px 0 0; font-size: 1.375rem; font-weight: 700; }
 .uss-contributors h6 { margin: 22px 0 0; font-size: 1.125rem; letter-spacing: 2px; text-transform: none; }
 @media (max-width: 1199px) { .uss-contributors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

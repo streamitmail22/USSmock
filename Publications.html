@@ -27,7 +27,8 @@ layout: null
   <body data-path-to-root="./" data-include-products="true" class="u-body u-clearfix u-image u-xl-mode" data-lang="en" style="background-position: 50% 50%; background-image: url(&quot;images/9fbf6175-32cf-47e9-9a4a-257b44e8e4281.JPG&quot;);">
     {% include navigation.html %}
     {% assign content = site.data.publications %}
-    <section class="u-align-center u-clearfix u-container-align-center u-image u-section-1" id="sec-1fa0" style="background-image: url('{{ content.cover | remove_first: '/' | escape }}')" data-image-width="4032" data-image-height="2268">
+    <section class="uss-backdrop u-align-center u-clearfix u-container-align-center u-image u-section-1" id="sec-1fa0">
+      <span class="uss-frame"><img {% include frame.html settings=content.coverFrame label="Cover" %} src="{{ content.cover | remove_first: '/' | escape }}" alt=""></span>
       <div class="u-clearfix u-sheet u-sheet-1">
         <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-1"><b {% include text-style.html styles=content.styles target="Heading" %}>{{ content.heading | escape }}</b>
           <br>

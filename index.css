@@ -46,87 +46,16 @@
   --gap: 0px;
 }
 
-.u-section-2 .u-gallery-item-1 {
+#carousel-4891 .u-gallery-inner { font-size: 0; }
+#carousel-4891 .u-gallery-item {
+  width: min(363px, 88vw);
+  overflow: hidden;
   margin-right: 10px;
+  vertical-align: top;
 }
-
-.u-section-2 .u-back-image-1 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-1 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
-
-.u-section-2 .u-gallery-item-2 {
-  margin-right: 10px;
-}
-
-.u-section-2 .u-back-image-2 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-2 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
-
-.u-section-2 .u-gallery-item-3 {
-  margin-right: 10px;
-}
-
-.u-section-2 .u-back-image-3 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-3 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
-
-.u-section-2 .u-gallery-item-4 {
-  margin-right: 10px;
-}
-
-.u-section-2 .u-back-image-4 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-4 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
-
-.u-section-2 .u-gallery-item-5 {
-  margin-right: 10px;
-}
-
-.u-section-2 .u-back-image-5 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-5 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
-
-.u-section-2 .u-gallery-item-6 {
-  margin-right: 10px;
-}
-
-.u-section-2 .u-back-slide-6 {
-  width: 363px;
-}
-
-.u-section-2 .u-back-image-6 {
-  width: 363px;
-}
-
-.u-section-2 .u-over-slide-6 {
-  background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2));
-  padding: 20px;
-}
+#carousel-4891 .u-back-slide, #carousel-4891 .u-back-image { width: 100%; }
+#carousel-4891 .u-over-slide { background: rgb(0 0 0 / 20%); }
+#carousel-4891:has(.u-gallery-item:only-child) .u-gallery-nav { display: none; }
 
 .u-section-2 .u-gallery-nav-1 {
   position: absolute;
@@ -247,7 +176,6 @@
 
 /* Nicepage's original 10% zoom, scoped to the home photo strip. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #carousel-4891 .u-gallery-item { overflow: hidden; }
   #carousel-4891 .u-back-slide { transition: transform 500ms ease !important; }
   #carousel-4891 .u-gallery-item:hover .u-back-slide { transform: scale(var(--effect-scale, 1.1)); }
 }

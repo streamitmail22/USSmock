@@ -1,0 +1,36 @@
+/* Each photo is clipped by its own frame. Zoom about the chosen focal point. */
+.uss-frame, .u-gallery .u-back-slide, .u-carousel-thumbnail, .uss-brand {
+  display: block;
+  overflow: hidden;
+}
+.uss-frame { position: relative; }
+body img[data-frame] {
+  --focus: var(--x) var(--y);
+  display: block;
+  object-fit: var(--fit) !important;
+  object-position: var(--focus) !important;
+  transform-origin: var(--focus);
+  scale: var(--zoom);
+}
+.uss-frame > img[data-frame] { width: 100%; height: 100%; }
+.uss-frame.uss-natural > img { height: auto; }
+.uss-backdrop { position: relative; isolation: isolate; background-color: #243746; }
+.uss-backdrop > .uss-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.uss-backdrop > .uss-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade, transparent);
+}
+@media (max-width: 575px) {
+  body img[data-frame] {
+    --focus: var(--phone-x) var(--phone-y);
+    scale: var(--phone-zoom);
+  }
+}

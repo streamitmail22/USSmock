@@ -61,5 +61,25 @@
   "applyLabel": "Apply to USS",
   "faqHeading": "Commonly asked questions",
   "faqNote": "Please refer to the contact page if you have any specific questions or inquiries",
-  "statsHeading": "Our History in Numbers"
+  "statsHeading": "Our History in Numbers",
+  "gallery": [
+    {
+      "photo": "/images/DJI_20250630011857_0030_D1.JPG"
+    },
+    {
+      "photo": "/images/photo-1365_singular_display_fullPicture.jpeg"
+    },
+    {
+      "photo": "/images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.jpeg"
+    },
+    {
+      "photo": "/images/IMG_5945.PNG"
+    },
+    {
+      "photo": "/images/photo-1200_singular_display_fullPicture.jpeg"
+    },
+    {
+      "photo": "/images/WhatsAppImage2025-02-12at17.29.30.jpeg"
+    }
+  ]
 }

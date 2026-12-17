@@ -1,9 +1,26 @@
-#sec-1fa0 { background-position: center; background-size: cover; }
+#sec-1fa0 {
+  --shade: linear-gradient(rgb(0 20 44 / var(--tint)) 0% 22%, transparent 44% 72%, rgb(0 20 44 / var(--tint)));
+}
+/* Share a grid cell so a replacement photo sets the height without a fixed crop. */
+#sec-1fa0.apply-full { display: grid; grid-template-columns: minmax(0, 1fr); }
+#sec-1fa0.apply-full::before, #sec-1fa0.apply-full::after { display: none; }
+#sec-1fa0.apply-full > .uss-frame, #sec-1fa0.apply-full > .u-sheet {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+#sec-1fa0.apply-full > .uss-frame { position: relative; inset: auto; }
+#sec-1fa0.apply-full img { height: auto; min-height: 100%; }
+#sec-1fa0.apply-short .u-sheet-1 { min-height: clamp(420px, 55vw, 760px); }
+@media (max-width: 575px) {
+  #sec-1fa0 .u-sheet.u-sheet-1 { padding-block: 18px; }
+  #sec-1fa0 h1.u-title { font-size: clamp(1.65rem, 7.75vw, 2.5rem); }
+}
 #sec-1fa0 .u-sheet-1 {
   display: flex;
   align-items: center;
   flex-direction: column;
-  min-height: clamp(360px, 64vw, 840px);
+  min-height: clamp(500px, 88vw, 1091px);
   padding-block: 32px;
 }
 #sec-1fa0 h1 { margin: 0; text-shadow: none; overflow-wrap: anywhere; }

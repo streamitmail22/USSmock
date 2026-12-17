@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "University Soaring Society",
-  "logo": "images/USS-YFC-TSC-MERGED.png",
+  "logo": {{ site.data.shared.logo | remove_first: '/' | jsonify | replace: '<', '\u003c' }},
   "sameAs": [
     {{ site.data.contact.linkedin | jsonify | replace: '<', '\u003c' }},
     {{ site.data.contact.email | prepend: 'mailto:' | jsonify | replace: '<', '\u003c' }},

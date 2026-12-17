@@ -26,7 +26,8 @@ layout: null
 </head>
   <body data-home-page="Home.html" data-home-page-title="Home" data-path-to-root="./" data-include-products="true" class="u-body u-clearfix u-xl-mode" data-lang="en">
     {% include navigation.html %}
-    <section class="u-clearfix u-image u-shading u-uploaded-video u-section-1" id="sec-2e39" style="background-image: linear-gradient(#0006, #0006), url('{{ site.data.home.cover | remove_first: "/" | escape }}')" data-image-width="4032" data-image-height="3024">
+    <section class="uss-backdrop u-clearfix u-image u-shading u-uploaded-video u-section-1" id="sec-2e39" style="--shade:#0006">
+      <span class="uss-frame"><img {% include frame.html settings=site.data.home.coverFrame label="Cover" %} src="{{ site.data.home.cover | remove_first: '/' | escape }}" alt=""></span>
       <div class="u-clearfix u-sheet u-sheet-1">
         <h1 class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-xl u-align-right-lg u-text u-text-1"><span {% include text-style.html styles=site.data.home.styles target="Title" %}>{{ site.data.home.title | escape }}</span></h1>
         <p class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-lg u-align-left-xl u-large-text u-text u-text-variant u-text-2"> <span {% include text-style.html styles=site.data.home.styles target="Tagline" %}>{{ site.data.home.tagline | escape }}</span></p>
@@ -37,22 +38,21 @@ layout: null
         </div>
       </div>
     </section>
+    {% if site.data.home.gallery.size > 0 %}
     <section class="u-clearfix u-container-align-center u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-section-2" id="carousel_355c">
       <div class="u-expanded-width u-gallery u-layout-horizontal u-lightbox u-no-transition u-show-text-none u-width-fixed u-gallery-1" id="carousel-4891">
-        <div class="u-gallery-inner u-gallery-inner-1" role="listbox"><div class="u-gallery-item u-gallery-item-1"><div class="u-back-slide" data-image-width="4032" data-image-height="2268"><img class="u-back-image u-back-image-1" src="images/DJI_20250630011857_0030_D1.JPG">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-1"></div>
-</div><div class="u-gallery-item u-gallery-item-2"><div class="u-back-slide" data-image-width="3024" data-image-height="4032"><img class="u-back-image u-back-image-2" src="images/photo-1365_singular_display_fullPicture.jpeg">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-2"></div>
-</div><div class="u-gallery-item u-gallery-item-3"><div class="u-back-slide" data-image-width="800" data-image-height="600"><img class="u-back-image u-back-image-3" src="images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.jpeg">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-3"></div>
-</div><div class="u-gallery-item u-gallery-item-4"><div class="u-back-slide" data-image-width="1242" data-image-height="911"><img class="u-back-image u-back-image-4" src="images/IMG_5945.PNG">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-4"></div>
-</div><div class="u-gallery-item u-gallery-item-5"><div class="u-back-slide" data-image-width="2571" data-image-height="3427"><img class="u-back-image u-back-image-5" src="images/photo-1200_singular_display_fullPicture.jpeg">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-5"></div>
-</div><div class="u-gallery-item u-gallery-item-6" data-image-width="1536" data-image-height="2048"><div class="u-back-slide u-back-slide-6"><img class="u-back-image u-back-image-6" src="images/WhatsAppImage2025-02-12at17.29.30.jpeg">
-</div><div class="u-align-center u-over-slide u-shading u-over-slide-6"></div>
-</div></div>
-        <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
+        <div class="u-gallery-inner u-gallery-inner-1" role="listbox">
+          {% for item in site.data.home.gallery %}
+            <div class="u-gallery-item">
+              <div class="u-back-slide">
+                <img class="u-back-image" src="{{ item.photo | remove_first: '/' | escape }}" alt="{{ item.alt | escape }}"
+                     {% include frame.html settings=item.framing label="Home gallery" %}>
+              </div>
+              <div class="u-align-center u-over-slide u-shading"></div>
+            </div>
+          {% endfor %}
+        </div>
+        <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button" aria-label="Previous photo"><span aria-hidden="true">
             <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
 c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
 c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
@@ -60,7 +60,7 @@ c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,23
 c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
 c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
         </a>
-        <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
+        <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button" aria-label="Next photo"><span aria-hidden="true">
             <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
 L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
 c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
@@ -70,6 +70,7 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
         </a>
       </div>
     </section>
+    {% endif %}
     <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="sec-0012">
       <div class="u-clearfix u-sheet u-sheet-1">
         <h2 class="u-align-center u-text u-text-default u-text-1"> <span {% include text-style.html styles=site.data.home.styles target="FAQ heading" %}>{{ site.data.home.faqHeading | escape }}</span></h2>

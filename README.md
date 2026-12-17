@@ -17,6 +17,18 @@ This public repository hosts the USS preview. Save edits on `main` to update the
 - **[Publications](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/publications)** — Add, reorder and edit publication titles, summaries and HTTPS links.
 - **[Contact](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/contact)** — Update the pictures, form messages and shared email and social links. The public address also appears on the sponsor page. The form still delivers through the existing Nicepage service.
 
+### Editing images
+
+In **Home and FAQs**, open **Home gallery**. Add a photo and image description per tile, drag items to reorder or remove a tile to hide it. An empty list hides the strip. The Photos page has its own lists.
+
+Use the [framing preview](https://streamitmail22.github.io/USSmock/Image-framing.html) to select a published image and screen size. Zoom and drag the photo, then enter those numbers in **Image framing** or **Cover framing** in Pages CMS. Take note of the values before switching images or screens, which reloads published settings. The preview shows the photo area only. Text and shading appear on the site.
+
+- **Fill** crops to the frame. **Fit** shows the entire image at 100% zoom, possibly with empty space. Logos default to Fit and photos to Fill.
+- **Zoom** runs from 50 to 300 percent. Horizontal and vertical position run from 0 (left or top) to 100 (right or bottom). A position only changes the picture when there is room to move on that axis.
+- Phone values apply up to 575 pixels wide. Leave them blank to inherit the desktop values. The source file stays intact.
+- For **Apply to USS**, Full photo follows the photo proportions. Tall and Short use banner frames. Adjust the shading to keep white text readable.
+- For **Become a Sponsor**, the donation and email links stay underlined. Set each link effect to Raised, Outline or Plain.
+
 ### Editing text and appearance
 
 Edit page copy in its page editor. The shared questions on Home and Apply live under **Home and FAQs**. Menu labels and the copyright line live under **Navigation and footer**. Open a list item to edit its individual text and styling.

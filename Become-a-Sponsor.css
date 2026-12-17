@@ -11,7 +11,28 @@
 #sec-1fa0 h1 { margin: 0; }
 #sec-1fa0 h3 { margin: 40px auto 12px; max-width: 1040px; }
 #sec-b039 .uss-sponsors-heading { font-size: clamp(2.4rem, 5vw, 4.5rem); color: #111; margin: 0 0 48px; }
-#sec-1fa0 a { font: inherit; overflow-wrap: anywhere; }
+#sec-1fa0 a, .uss-sponsor h2 a {
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: underline !important;
+  text-decoration-thickness: .065em !important;
+  text-underline-offset: .14em;
+}
+#sec-1fa0 a {
+  color: #fff;
+  background: rgb(8 39 66 / 65%);
+  border-radius: .18em;
+  padding: 0 .17em .1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#sec-1fa0 a[data-effect="Raised"] {
+  text-shadow: 0 2px 3px #051728;
+  box-shadow: 0 3px 0 #10283dcc, 0 5px 8px #0004;
+}
+#sec-1fa0 a[data-effect="Outline"] { outline: .055em solid currentColor; }
+#sec-1fa0 a:is(:hover, :focus-visible) { background: #123d60; }
+#sec-1fa0 a:focus-visible { outline: 3px solid #ffd379; outline-offset: 4px; }
 #sec-1fa0 .uss-donation { font: 700 2.25rem var(--uss-heading-font); align-self: center; }
 #sec-b039 .u-sheet { padding-block: 45px; }
 .uss-sponsors, .uss-featured {
@@ -22,8 +43,8 @@
 }
 .uss-featured { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; }
 .uss-sponsor { overflow-wrap: anywhere; }
-.uss-sponsor h2 a { font: inherit; }
-.uss-sponsor img { display: block; width: 100%; height: clamp(150px, 17vw, 280px); object-fit: contain; }
+.uss-sponsor a:has(.uss-frame) { display: block; }
+.uss-sponsor .uss-frame { height: clamp(150px, 17vw, 280px); }
 .uss-sponsor:not(.uss-featured):last-child:nth-child(even) { grid-column: 1 / -1; }
 #sec-b039 h1 { margin: 50px auto; overflow-wrap: anywhere; }
 @media (max-width: 767px) {

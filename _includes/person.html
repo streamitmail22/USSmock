@@ -1,6 +1,6 @@
 <figure class="uss-person">
   {% if person.photo and person.photo != "" %}
-    <img loading="lazy" src="{{ person.photo | remove_first: '/' | escape }}" alt="">
+    <span class="uss-frame"><img {% include frame.html settings=person.framing label=person.name %} loading="lazy" src="{{ person.photo | remove_first: '/' | escape }}" alt=""></span>
   {% endif %}
   <figcaption>
     {% assign protocol = person.profile | slice: 0, 8 %}

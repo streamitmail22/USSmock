@@ -27,16 +27,17 @@ layout: null
   <body data-path-to-root="./" data-include-products="true" class="u-body u-image u-xl-mode" data-lang="en" style="background-position: 50% 50%; background-image: url(&quot;images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.JPG&quot;);">
     {% include navigation.html %}
     {% assign content = site.data.sponsors %}
-    <section class="u-align-center u-image u-shading u-section-1" id="sec-1fa0" style="background-image: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)), url('{{ content.cover | remove_first: '/' | escape }}')" >
+    <section class="uss-backdrop u-align-center u-image u-shading u-section-1" id="sec-1fa0" style="--shade:rgb(0 0 0 / 25%)">
+      <span class="uss-frame"><img {% include frame.html settings=content.coverFrame label="Cover" %} src="{{ content.cover | remove_first: '/' | escape }}" alt=""></span>
       <div class="u-sheet">
         <h1 class="u-title u-text-body-alt-color"><b {% include text-style.html styles=content.styles target="Heading" %}>{{ content.heading | escape }}</b></h1>
         <h3 class="u-text-body-alt-color"><b {% include text-style.html styles=content.styles target="Donation introduction" %}>{{ content.intro | escape | newline_to_br }}</b></h3>
         {% assign scheme = content.donationUrl | slice: 0, 8 %}
         {% if scheme == "https://" %}
-          <a class="uss-donation u-text-palette-1-base" href="{{ content.donationUrl | escape }}" target="_blank" rel="noopener" {% include text-style.html styles=content.styles target="Donation link" %}>{{ content.donationLabel | escape }}</a>
+          <a class="uss-donation" data-effect="{{ content.donationEffect | escape }}" href="{{ content.donationUrl | escape }}" target="_blank" rel="noopener" {% include text-style.html styles=content.styles target="Donation link" %}>{{ content.donationLabel | escape }}</a>
         {% endif %}
         <h3 class="u-text-body-alt-color"><b><span {% include text-style.html styles=content.styles target="Inquiry" %}>{{ content.inquiry | escape }}</span>
-          <a class="u-text-palette-1-base" href="mailto:{{ site.data.contact.email | escape }}" {% include text-style.html styles=content.styles target="Email" %}>{{ site.data.contact.email | escape }}</a>.
+          <a data-effect="{{ content.emailEffect | escape }}" href="mailto:{{ site.data.contact.email | escape }}" {% include text-style.html styles=content.styles target="Email" %}>{{ site.data.contact.email | escape }}</a>.
           <span {% include text-style.html styles=content.styles target="Closing" %}>{{ content.closing | escape }}</span></b></h3>
       </div>
     </section>
@@ -59,7 +60,7 @@ layout: null
                 </div>
               {% endif %}
               {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
-              <img src="{{ sponsor.logo | remove_first: '/' | escape }}" alt="{{ sponsor.name | escape }}">
+              <span class="uss-frame"><img {% include frame.html settings=sponsor.framing label=sponsor.name fit="contain" %} src="{{ sponsor.logo | remove_first: '/' | escape }}" alt="{{ sponsor.name | escape }}"></span>
               {% if scheme == "https://" %}</a>{% endif %}
             </div>
           {% endfor %}

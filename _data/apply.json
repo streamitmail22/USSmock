@@ -3,5 +3,10 @@
   "url": "",
   "cover": "/images/DJI_20250630012134_0039_D1.JPG",
   "formLabel": "Application form",
-  "eligibility": "Eligibility Details"
+  "eligibility": "Eligibility Details",
+  "layout": "Full photo",
+  "shade": 40,
+  "coverFrame": {
+    "y": 0
+  }
 }

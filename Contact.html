@@ -28,7 +28,8 @@ layout: null
   <body data-path-to-root="./" data-include-products="true" class="u-body u-xl-mode" data-lang="en">
     {% include navigation.html %}
     {% assign content = site.data.contact %}
-    <section class="u-clearfix u-image u-section-1" id="carousel_236c" style="background-image: url('{{ content.cover | remove_first: '/' | escape }}')" data-image-width="1600" data-image-height="1200">
+    <section class="uss-backdrop u-clearfix u-image u-section-1" id="carousel_236c">
+      <span class="uss-frame"><img {% include frame.html settings=content.coverFrame label="Cover" y="100" %} src="{{ content.cover | remove_first: '/' | escape }}" alt=""></span>
       <div class="u-clearfix u-sheet u-sheet-1">
         <div class="data-layout-selected u-clearfix u-expanded-width-xs u-gutter-10 u-layout-wrap u-layout-wrap-1">
           <div class="u-gutter-0 u-layout">
@@ -73,7 +74,8 @@ c5.5,0,9.9,4.5,9.9,9.9V73.3z"></path></svg></span>
                   </div>
                 </div>
               </div>
-              <div class="u-align-left u-container-align-left u-container-style u-image u-image-round u-layout-cell u-radius u-right-cell u-shape-rectangle u-size-30 u-image-1" style="background-image: url('{{ content.photo | remove_first: '/' | escape }}')" data-image-height="1163">
+              <div class="uss-backdrop u-align-left u-container-align-left u-container-style u-image u-image-round u-layout-cell u-radius u-right-cell u-shape-rectangle u-size-30 u-image-1">
+                <span class="uss-frame"><img {% include frame.html settings=content.framing label="Side photo" %} src="{{ content.photo | remove_first: '/' | escape }}" alt=""></span>
                 <div class="u-container-layout"></div>
               </div>
             </div>

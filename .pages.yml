@@ -25,7 +25,30 @@ components:
         type: string
         description: "Use six hex digits such as #FFFFFF or #111111."
       - { name: opacity, label: Opacity (0 to 100 percent), type: number, options: { min: 0, max: 100 } }
-      - { name: shadow, label: Text shadow, type: select, options: { values: [none, soft] } }
+      - { name: shadow, label: Text shadow, type: select, options: { values: [none, soft, raised, outline] } }
+  framing:
+    label: Image framing
+    type: object
+    description: "Optional. Preview by dragging at https://streamitmail22.github.io/USSmock/Image-framing.html and enter the values here. Leave phone values blank to match desktop."
+    fields:
+      - name: fit
+        label: Fit inside frame
+        type: select
+        description: Fill crops the edges. Fit shows the whole photo and may leave space around it.
+        options:
+          values: [Fill, Fit]
+      - { name: zoom, label: Zoom (100 is original), type: number, options: { min: 50, max: 300 } }
+      - { name: x, label: Horizontal (0 left to 100 right), type: number, options: { min: 0, max: 100 } }
+      - { name: y, label: Vertical (0 top to 100 bottom), type: number, options: { min: 0, max: 100 } }
+      - { name: phoneZoom, label: Phone zoom (50 to 300), type: number, options: { min: 50, max: 300 } }
+      - { name: phoneX, label: Phone horizontal (0 to 100), type: number, options: { min: 0, max: 100 } }
+      - { name: phoneY, label: Phone vertical (0 to 100), type: number, options: { min: 0, max: 100 } }
+  galleryItem:
+    type: object
+    fields:
+      - { name: photo, label: Photo, type: image, required: true }
+      - { name: framing, label: Image framing, component: framing }
+      - { name: alt, label: Image description, type: string }
   recipient:
     type: object
     list:
@@ -35,6 +58,7 @@ components:
     fields:
       - { name: name, label: Full name, type: string, required: true }
       - { name: photo, label: Portrait, type: image, required: true }
+      - { name: framing, label: Image framing, component: framing }
       - name: styles
         label: Text styles
         description: Add a style only for text you want to change. Remove it to restore the original.
@@ -74,6 +98,7 @@ content:
       - { name: yfcIntro, label: YFC introduction, type: text, required: true }
       - { name: heading, label: Team heading, type: string, required: true }
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - name: members
         label: Team cards
         description: Drag to reorder the cards. Use a new line for each title.
@@ -86,6 +111,7 @@ content:
           - { name: name, label: Full name, type: string, required: true }
           - { name: title, label: Position, type: text, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - { name: profile, label: Profile link (https), type: string }
           - name: styles
             label: Text styles
@@ -116,6 +142,7 @@ content:
           - { name: suffix, label: Text after year, type: string, default: member }
           - { name: committees, label: Committees, type: text }
           - { name: photo, label: Portrait, type: image }
+          - { name: framing, label: Image framing, component: framing }
           - name: styles
             label: Text styles
             description: Add a style only for text you want to change. Remove it to restore the original.
@@ -140,6 +167,7 @@ content:
           - { name: suffix, label: Text after year, type: string, default: members }
           - { name: year, label: Year, type: number, required: true }
           - { name: photo, label: Group photo, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - name: styles
             label: Text styles
             description: Add a style only for text you want to change. Remove it to restore the original.
@@ -188,6 +216,15 @@ content:
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
+      - name: gallery
+        label: Home gallery
+        description: Add a photo for each tile. Drag to reorder. Remove all tiles to hide the gallery.
+        component: galleryItem
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {photo}"
       - name: statistics
         label: Our History in Numbers
         description: Add one item per box. Drag to reorder. Removing all items hides this section.
@@ -270,6 +307,13 @@ content:
     path: _data/apply.json
     format: json
     fields:
+      - name: layout
+        label: Cover height
+        type: select
+        description: Full photo follows the image proportions. Choose Tall or Short to use a cropped banner.
+        options:
+          values: [Full photo, Tall, Short]
+      - { name: shade, label: Shading behind text (0 to 85 percent), type: number, options: { min: 0, max: 85 } }
       - { name: formLabel, label: Form button, type: string, required: true }
       - { name: eligibility, label: Eligibility heading, type: string, required: true }
       - { name: status, label: Application announcement, type: text, required: true }
@@ -278,6 +322,7 @@ content:
         type: string
         description: Enter the full https link when applications open. Clear it to hide the button.
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - name: styles
         label: Text styles
         description: Add a style only for text you want to change. Remove it to restore the original.
@@ -306,11 +351,20 @@ content:
       - { name: tow, label: Tow video caption, type: string, required: true }
       - name: featured
         label: Slideshow
-        type: image
+        component: galleryItem
         list:
           min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {photo}"
         required: true
-      - { name: gallery, label: Photo gallery, type: image, list: true }
+      - name: gallery
+        label: Photo gallery
+        component: galleryItem
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {photo}"
       - name: styles
         label: Text styles
         description: Add a style only for text you want to change. Remove it to restore the original.
@@ -351,6 +405,7 @@ content:
         list: true
         fields:
           - { name: photo, label: Group photo, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - { name: names, label: Names in photo order, type: text, required: true }
           - name: styles
             label: Text styles
@@ -377,6 +432,7 @@ content:
         fields:
           - { name: name, label: Full name, type: string, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - { name: badges, label: Badges earned, type: string, required: true }
           - name: styles
             label: Text styles
@@ -419,8 +475,11 @@ content:
     fields:
       - { name: heading, label: Heading, type: string, required: true }
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - { name: intro, label: Donation introduction, type: text }
       - { name: donationLabel, label: Donation link text, type: string, required: true }
+      - { name: donationEffect, label: Donation link effect, type: select, options: { values: [Raised, Outline, Plain] } }
+      - { name: emailEffect, label: Email link effect, type: select, options: { values: [Raised, Outline, Plain] } }
       - { name: donationUrl, label: Donation link (https), type: string }
       - { name: inquiry, label: Text before the email address, type: text, description: Edit the shared email address under Contact. }
       - { name: closing, label: Text after the email address, type: text }
@@ -436,6 +495,7 @@ content:
         fields:
           - { name: name, label: Sponsor name, type: string, required: true }
           - { name: logo, label: Logo, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - { name: url, label: Website (https), type: string, description: Enter a full URL starting with https:// or leave blank. }
           - { name: description, label: Featured sponsor description, type: text, description: Add text to give this sponsor a full row with its name and description. }
           - name: styles
@@ -501,9 +561,11 @@ content:
     fields:
       - { name: heading, label: Heading, type: string, required: true }
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - { name: subheading, label: Supporters heading, type: string, required: true }
       - { name: intro, label: Introduction, type: text }
       - { name: photo, label: Supporters photo, type: image, required: true }
+      - { name: framing, label: Image framing, component: framing }
       - name: people
         label: Contributor cards
         type: object
@@ -514,6 +576,7 @@ content:
         fields:
           - { name: name, label: Full name, type: string, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
+          - { name: framing, label: Image framing, component: framing }
           - { name: title, label: Roles (one per line), type: text }
           - name: styles
             label: Text styles
@@ -556,6 +619,7 @@ content:
     fields:
       - { name: heading, label: Heading, type: text, required: true }
       - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - { name: label, label: List heading, type: string, required: true }
       - name: items
         label: Publications
@@ -615,7 +679,9 @@ content:
       - { name: messageLabel, label: Message field label, type: string, required: true }
       - { name: heading, label: Heading, type: string, required: true }
       - { name: cover, label: Background photo, type: image, required: true }
+      - { name: coverFrame, label: Cover framing, component: framing }
       - { name: photo, label: Side photo, type: image, required: true }
+      - { name: framing, label: Image framing, component: framing }
       - name: email
         label: Public email address
         type: string
@@ -649,6 +715,8 @@ content:
     path: _data/shared.json
     format: json
     fields:
+      - { name: logo, label: Navigation logo, type: image, required: true }
+      - { name: logoFrame, label: Navigation logo framing, component: framing }
       - { name: home, label: Home, type: string, required: true }
       - { name: apply, label: Apply To USS, type: string, required: true }
       - { name: photos, label: Photos, type: string, required: true }

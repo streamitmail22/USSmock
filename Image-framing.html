@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Image framing · University Soaring Society</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; font:16px/1.45 system-ui,sans-serif; background:#f2f6fa; color:#18334d }
+    main { max-width:1160px; margin:auto; padding:clamp(16px,4vw,48px) }
+    h1 { font-size:clamp(27px,4vw,40px); letter-spacing:-.035em; margin:4px 0 }
+    p { margin:0 0 20px }
+    small { color:#426688; font-weight:650 }
+    .workspace { display:grid; grid-template-columns:minmax(280px,34%) minmax(0,1fr); gap:20px }
+    .controls, .preview { border-radius:16px; padding:20px; border:1px solid #d7e2ec; background:white }
+    .controls { display:grid; gap:14px; min-width:0 }
+    label { display:block; font-weight:600; min-width:0 }
+    input,select,button,a { font:inherit; width:100%; accent-color:#1765a4 }
+    select,button,a { background:white; color:inherit; padding:9px; border:1px solid #abc2d7; border-radius:8px }
+    select,input { display:block; margin:4px 0 0 }
+    output { float:right; color:#1765a4; font-variant-numeric:tabular-nums }
+    button,a { text-align:center; font-weight:600; cursor:pointer }
+    a { display:block; text-decoration:none; background:#165e97; color:white; border-color:transparent }
+    button:hover,a:hover { box-shadow:0 0 0 2px #80b9e4 }
+    .preview { background:#112b41; color:white; min-height:340px; display:grid; grid-template-rows:1fr auto; gap:12px; place-items:center }
+    #crop { overflow:hidden; background:#314d66; outline:1px solid #ffffff75; cursor:grab; touch-action:none; user-select:none }
+    #crop:active { cursor:grabbing }
+    #photo { width:100%; height:100%; display:block; pointer-events:none }
+    #status { text-align:center; font-size:.94rem; color:#daebfa }
+    iframe { position:fixed; left:-20000px; top:0; border:0; visibility:hidden }
+    @media(max-width:740px) {
+      .workspace { grid-template-columns:100%; gap:10px }
+      .preview { grid-row:1; min-height:160px; padding:12px; position:sticky; top:0; z-index:1 }
+    }
+  </style>
+  <script src="image-framing.js" defer></script>
+</head>
+<body>
+  <main>
+    <small>University Soaring Society &nbsp; / &nbsp; Pages CMS</small>
+    <h1>Image framing</h1>
+    <p>Choose a published photo, zoom in and drag to position it. This preview is temporary. Enter the values in the photo’s framing fields in Pages CMS and save there.</p>
+    <div class="workspace">
+      <div class="controls">
+        <label>Page<select id="page">
+          <option value="home" data-path="index">Home</option>
+          <option value="apply" data-path="Apply-to-the-USS">Apply to USS</option>
+          <option value="photos" data-path="Photos">Photos</option>
+          <option value="team" data-path="Our-Team">Our Team</option>
+          <option value="achievements" data-path="Achievements">Achievements</option>
+          <option value="publications" data-path="Publications">Publications</option>
+          <option value="sponsors" data-path="Become-a-Sponsor">Become a Sponsor</option>
+          <option value="contributors" data-path="Contributor-Showcase">Contributor Showcase</option>
+          <option value="contact" data-path="Contact">Contact</option>
+          <option value="shared" data-path="index">Navigation and footer</option>
+        </select></label>
+        <label>Image<select id="choice"></select></label>
+        <label>Screen<select id="screenSize"><option value="1280">Desktop · 1280 px</option><option value="390">Phone · 390 px</option></select></label>
+        <label>Fit inside frame<select id="fit"><option value="cover">Fill</option><option value="contain">Fit</option></select></label>
+        <label><output for="zoom"></output>Zoom<input type="range" id="zoom" min="50" max="300"></label>
+        <label><output for="x"></output>Horizontal<input type="range" id="x" min="0" max="100"></label>
+        <label><output for="y"></output>Vertical<input type="range" id="y" min="0" max="100"></label>
+        <button id="reset" type="button">Restore published settings</button>
+        <a id="cms" target="_blank" rel="noopener">Open in Pages CMS ↗</a>
+      </div>
+      <div class="preview">
+        <div id="crop" hidden><img draggable="false" id="photo" alt=""></div>
+        <div id="status" role="status"></div>
+      </div>
+    </div>
+  </main>
+  <iframe id="measure" title="Page dimensions" aria-hidden="true" tabindex="-1" sandbox="allow-same-origin" height="844"></iframe>
+</body>
+</html>

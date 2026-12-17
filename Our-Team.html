@@ -28,7 +28,7 @@ layout: null
   <body data-path-to-root="./" data-include-products="true" class="u-body u-clearfix u-xl-mode" data-lang="en">
     {% include navigation.html %}
     <section class="u-align-center u-clearfix u-container-align-center u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-white u-section-1" id="sec-fbcb">
-      <img class="u-expanded-width u-image u-image-1" src="{{ site.data.team.cover | remove_first: "/" | escape }}" data-image-width="1600" data-image-height="1200">
+      <span class="uss-frame u-expanded-width u-image u-image-1"><img {% include frame.html settings=site.data.team.coverFrame label="Cover" x="100" y="37" %} src="{{ site.data.team.cover | remove_first: "/" | escape }}" alt=""></span>
       <div class="u-expanded-width u-list u-list-1">
         <div class="u-repeater u-repeater-1">
           <div class="u-align-left u-container-align-left u-container-style u-list-item u-radius-20 u-repeater-item u-shape-round u-white u-list-item-1">
@@ -95,7 +95,7 @@ layout: null
       {% endif %}
       {% for cohort in site.data.team.cohorts %}
         <h2 {% include text-style.html styles=cohort.styles target="Heading" %}>{{ cohort.year | escape }} {{ cohort.suffix | default: "members" | escape }}</h2>
-        <img class="uss-group-photo" loading="lazy" src="{{ cohort.photo | remove_first: '/' | escape }}" alt="{{ cohort.year | escape }} USS members">
+        <span class="uss-frame uss-natural uss-group-photo"><img {% include frame.html settings=cohort.framing label="Cohort photo" %} loading="lazy" src="{{ cohort.photo | remove_first: '/' | escape }}" alt="{{ cohort.year | escape }} USS members"></span>
       {% endfor %}
     </section>
 

@@ -6,7 +6,7 @@
       <h2><span {% include text-style.html styles=awards.styles target="YFC heading" %}>{{ awards.yfcHeading | escape }}</span></h2>
       {% for group in awards.yfc %}
         <figure>
-          <img class="uss-group-photo" src="{{ group.photo | remove_first: '/' | escape }}" alt="Youth Flight Canada recipients">
+          <span class="uss-frame uss-natural uss-group-photo"><img {% include frame.html settings=group.framing label="YFC group" %} src="{{ group.photo | remove_first: '/' | escape }}" alt="Youth Flight Canada recipients"></span>
           <figcaption {% include text-style.html styles=group.styles target="Names" %}>{{ group.names | escape | newline_to_br }}</figcaption>
         </figure>
       {% endfor %}
