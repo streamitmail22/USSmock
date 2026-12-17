@@ -3,6 +3,8 @@
   "cover": "/images/Screenshot2024-11-01at1.02.54AM.png",
   "intro": "We encourage you to donate to the Youth Flight Education Fund through CanadaHelps. Donations made through CanadaHelps directly benefit student pilots at the USS, while following all CRA guidelines. Please click the link below to donate to the USS through",
   "donationLabel": "Youth Flight Canada",
+  "donationEffect": "Raised",
+  "emailEffect": "Raised",
   "donationUrl": "https://www.canadahelps.org/en/charities/youth-flight-canada-education-fund/",
   "inquiry": "Alternatively, if you have other inquiries about sponsoring the USS, please send an email to",
   "closing": "We would be ecstatic to have you help student pilots reach new height in their soaring endeavors.",
@@ -17,17 +19,16 @@
     {
       "name": "MUES",
       "logo": "/images/cropped-MUES_Horizontal_Purple.png",
-      "url": ""
+      "url": "https://mues.ca/",
+      "description": "hehe"
     },
     {
       "name": "TMSU",
-      "logo": "/images/logo_Primary-horizontal_Colour-1.png",
-      "url": ""
+      "logo": "/images/logo_Primary-horizontal_Colour-1.png"
     },
     {
       "name": "Youth Flight Canada",
-      "logo": "/images/Screenshot_2025-02-13_at_3.16.04_PM-removebg-preview.png",
-      "url": ""
+      "logo": "/images/Screenshot_2025-02-13_at_3.16.04_PM-removebg-preview.png"
     }
   ],
   "names": [
@@ -40,7 +41,5 @@
     {
       "name": "Wayne Hewison"
     }
-  ],
-  "donationEffect": "Raised",
-  "emailEffect": "Raised"
+  ]
 }
