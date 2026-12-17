@@ -30,13 +30,11 @@ body { margin: 0; }
   align-items: center;
 }
 .uss-bar {
-  width: 97%;
   min-height: 103px;
   margin: auto;
   justify-content: space-between;
 }
 .uss-brand img { display: block; width: clamp(224px, 24vw, 334px); }
-.uss-nav { gap: clamp(14px, 1.25vw, 32px); font-size: clamp(.9rem, 1.14vw, 1rem); }
 .uss-header a {
   display: block;
   color: inherit;
@@ -81,10 +79,8 @@ body { margin: 0; }
   .uss-brand img { width: min(65vw, 240px); }
   .uss-nav {
     width: 100%;
-    font-size: 1rem;
     align-items: stretch;
     flex-direction: column;
-    gap: 0;
     background: white;
     padding: 8px 5% 18px;
     max-height: calc(100dvh - 70px);
@@ -124,9 +120,13 @@ body { margin: 0; }
 }
 
 @media (min-width: 1121px) {
-  .uss-bar { column-gap: 20px; }
+  .uss-bar { column-gap: 10px; }
   .uss-brand { min-width: 0; }
   .uss-brand img { max-width: 100%; }
+  .uss-nav { flex: none; color: #1a1a1a; }
+  /* Original Publications links use 8px 17px padding. Give the logo room on smaller laptops. */
+  .uss-nav > a, .uss-group > a { padding: 8px clamp(13px, 2.5vw - 15px, 17px); }
+  .uss-group:has(.uss-team-menu) > a { padding-right: 0; }
   /* Nicepage sets a separate font size on links inside the page body. */
   .uss-header .uss-nav a { font-size: clamp(14px, 1.25vw, 16px); line-height: 1; white-space: nowrap; }
 }
