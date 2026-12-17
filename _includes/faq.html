@@ -3,18 +3,18 @@
   {% assign answer = item.answer | strip %}
   {% if answer == "" %}{% continue %}{% endif %}
   {% if page.name == "Apply-to-the-USS.html" and item.apply != true %}{% continue %}{% endif %}
-  <div class="u-accordion-item">
-    <a class="{% if first_question %}active {% endif %}u-accordion-link u-active-white u-btn-round u-button-style u-custom-font u-heading-font u-hover-white u-radius u-white u-accordion-link-1"
-       id="faq-link-{{ forloop.index }}" href="#faq-{{ forloop.index }}" aria-controls="faq-{{ forloop.index }}" aria-selected="{{ first_question }}" role="tab">
+  <details class="u-accordion-item"{% if first_question %} open{% endif %}>
+    <summary class="uss-question u-btn-round u-button-style u-custom-font u-heading-font u-hover-white u-radius u-white u-accordion-link-1"
+             id="faq-link-{{ forloop.index }}">
       <span class="u-accordion-link-text"><b>{{ item.question | escape }}</b></span>
       <span class="u-accordion-link-icon u-file-icon u-icon u-icon-1"><img src="images/3524388.png" alt=""></span>
-    </a>
-    <div class="{% if first_question %}u-accordion-active {% endif %}u-accordion-pane u-container-style u-shape-rectangle u-accordion-pane-1"
-         id="faq-{{ forloop.index }}" aria-labelledby="faq-link-{{ forloop.index }}" role="tabpanel">
+    </summary>
+    <div class="u-accordion-pane u-container-style u-shape-rectangle u-accordion-pane-1"
+         id="faq-{{ forloop.index }}">
       <div class="u-container-layout u-container-layout-1">
         <div class="fr-view u-clearfix u-rich-text u-text"><p>{{ answer | escape | newline_to_br }}</p></div>
       </div>
     </div>
-  </div>
+  </details>
   {% assign first_question = false %}
 {% endfor %}

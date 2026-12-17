@@ -21,7 +21,17 @@ body.u-body,
   font: inherit;
 }
 
-.u-body .u-accordion .u-accordion-link {
+/* Native FAQ toggles bypass Nicepage's automatic scroll to the previous question. */
+.uss-question {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.uss-question::-webkit-details-marker { display: none; }
+.u-faq details[open] > .u-accordion-pane { display: flex; }
+
+.u-body .u-accordion :is(.u-accordion-link, .uss-question) {
   font-size: var(--uss-question-size);
   font-weight: 700;
   line-height: 1.2;
