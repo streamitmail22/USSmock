@@ -65,9 +65,21 @@ content:
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: cover, label: Cover photo, type: image, required: true }
-      - { name: flights, label: Glider flights, type: string, required: true }
-      - { name: pilots, label: Licensed glider pilots, type: number, required: true }
-      - { name: solo, label: Solo glider flights, type: string, required: true }
+      - name: statistics
+        label: Our History in Numbers
+        description: Add one item per box. Drag to reorder. Removing all items hides this section.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value} · {label}"
+        fields:
+          - name: value
+            label: Number
+            type: string
+            required: true
+            description: Enter the number as it should appear, including any plus or percent sign.
+          - { name: label, label: Label, type: string, required: true }
       - name: faq
         label: Frequently asked questions
         description: Leave the answer blank to hide a question. Check the box to also show it on the application page.

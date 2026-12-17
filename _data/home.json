@@ -3,9 +3,20 @@
   "tagline": "Soaring to new destinations",
   "intro": "The University Soaring Society partners with Toronto Soaring Club and Youth Flight Canada to make young aviators dreams take flight.",
   "cover": "/images/CanadaDayWeekendUSSADMIN.JPG",
-  "flights": "1000+",
-  "pilots": 11,
-  "solo": "250+",
+  "statistics": [
+    {
+      "value": "1000+",
+      "label": "Glider flights"
+    },
+    {
+      "value": "11",
+      "label": "Licensed glider pilots"
+    },
+    {
+      "value": "250+",
+      "label": "Solo glider flights"
+    }
+  ],
   "faq": [
     {
       "question": "How do I become a member of the USS?",
