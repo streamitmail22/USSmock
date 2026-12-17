@@ -1,0 +1,89 @@
+{
+  "heading": "Our Amazing Team",
+  "cover": "/images/af767131-084b-42dd-8b24-6bfbe51f91bb1.JPG",
+  "members": [
+    {
+      "name": "Melanie Dias",
+      "title": "Co-President\nVP Operations",
+      "photo": "/images/Melanie_Diaz_2.jpeg"
+    },
+    {
+      "name": "Ali Askari",
+      "title": "Co-President",
+      "photo": "/images/Ali_Askari.png"
+    },
+    {
+      "name": "Gregory Wilson",
+      "title": "VP Education",
+      "photo": "/images/Gregory_Wilson.png"
+    },
+    {
+      "name": "Sumatee Poonwassie",
+      "title": "VP Media",
+      "photo": "/images/Sunny_P.jpeg"
+    },
+    {
+      "name": "Jasmine Jowahir",
+      "title": "VP Administration",
+      "photo": "/images/Jazzy_J.jpeg"
+    },
+    {
+      "name": "Siddharth Arora",
+      "title": "VP Finance",
+      "photo": "/images/Sid_A Picture.jpeg"
+    },
+    {
+      "name": "VACANT",
+      "title": "VP Operations",
+      "photo": "/images/Screenshot2025-02-13at2.40.45PM.png"
+    },
+    {
+      "name": "VACANT",
+      "title": "VP Media",
+      "photo": "/images/Screenshot2025-02-13at2.40.45PM.png"
+    },
+    {
+      "name": "Refia Gunes",
+      "title": "VP Internal Relations",
+      "photo": "/images/Refia_Gunes.jpeg"
+    },
+    {
+      "name": "Veerhakeekat Kaur",
+      "title": "VP Corporate Relations",
+      "photo": "/images/Veer_K.jpeg"
+    },
+    {
+      "name": "Aidan O'Brien",
+      "title": "USS Member",
+      "photo": "/images/Screenshot2024-11-01at12.08.53AM.png"
+    },
+    {
+      "name": "Nazem Eylji",
+      "title": "Education/Simulator Committee Member",
+      "photo": "/images/Screenshot2024-11-01at12.59.57AM.png"
+    },
+    {
+      "name": "Emily Peelar",
+      "title": "Advisor",
+      "photo": "/images/Emily_Peelar.jpeg"
+    },
+    {
+      "name": "Lester Pinlac",
+      "title": "Co-Founder & Mentor",
+      "photo": "/images/Lester_Pinlac.jpeg",
+      "profile": "https://www.linkedin.com/in/lesterpinlac/"
+    },
+    {
+      "name": "Abby Stone",
+      "title": "Mentor & Consultant",
+      "photo": "/images/1632792977682.jpeg"
+    },
+    {
+      "name": "Ammar Mahmood",
+      "title": "Mentor & Consultant",
+      "photo": "/images/1709326667006.jpeg"
+    }
+  ],
+  "general": [],
+  "cohorts": []
+}

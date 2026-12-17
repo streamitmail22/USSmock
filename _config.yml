@@ -1,0 +1,13 @@
+# GitHub Pages builds the current site from the repository root.
+exclude:
+  - "3d models"
+  - "extra old stuff"
+  - exportHERE
+  - oldversion
+  - project.zip
+  - "project copy.zip"
+  - README.md
+  - OPEN-Apply-to-the-USS.html
+  - OPEN-Apply-to-the-USS.css
+  - products
+  - _production

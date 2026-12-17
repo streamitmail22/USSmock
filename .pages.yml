@@ -1,0 +1,138 @@
+media:
+  input: images
+  output: /images
+
+components:
+  recipient:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - { name: name, label: Full name, type: string, required: true }
+      - { name: photo, label: Portrait, type: image, required: true }
+
+content:
+  - name: team
+    label: Our Team
+    type: file
+    path: _data/team.json
+    format: json
+    fields:
+      - { name: heading, label: Team heading, type: string, required: true }
+      - { name: cover, label: Cover photo, type: image, required: true }
+      - name: members
+        label: Team cards
+        description: Drag to reorder the cards. Use a new line for each title.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} · {title}"
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: title, label: Position, type: text, required: true }
+          - { name: photo, label: Portrait, type: image, required: true }
+          - { name: profile, label: Profile link (https), type: string }
+      - name: general
+        label: USS General Members
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year} · {name}"
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: year, label: Cohort year, type: number, default: 2026, required: true }
+          - { name: committees, label: Committees, type: text }
+          - { name: photo, label: Portrait, type: image }
+      - name: cohorts
+        label: Cohort photos
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: number, required: true }
+          - { name: photo, label: Group photo, type: image, required: true }
+
+  - name: home
+    label: Home and FAQs
+    type: file
+    path: _data/home.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: flights, label: Glider flights, type: string, required: true }
+      - { name: pilots, label: Licensed glider pilots, type: number, required: true }
+      - { name: solo, label: Solo glider flights, type: string, required: true }
+      - name: faq
+        label: Frequently asked questions
+        description: Leave the answer blank to hide a question. Check the box to also show it on the application page.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text }
+          - { name: apply, label: Also show on Apply to USS, type: boolean, default: false }
+
+  - name: apply
+    label: Apply to USS
+    type: file
+    path: _data/apply.json
+    format: json
+    fields:
+      - { name: status, label: Application announcement, type: text, required: true }
+      - name: url
+        label: Application form link
+        type: string
+        description: Enter the full https link when applications open. Clear it to hide the button.
+      - { name: cover, label: Cover photo, type: image, required: true }
+
+  - name: photos
+    label: Photos
+    type: file
+    path: _data/photos.json
+    format: json
+    fields:
+      - name: featured
+        label: Slideshow
+        type: image
+        list:
+          min: 1
+        required: true
+      - { name: gallery, label: Photo gallery, type: image, list: true }
+
+  - name: achievements
+    label: Achievements
+    type: file
+    path: _data/achievements.json
+    format: json
+    fields:
+      - name: enabled
+        label: Show Achievements under Our Team
+        description: Turn on when the awards are ready. All saved content is in the public repository even when this is off.
+        type: boolean
+        default: false
+      - name: yfc
+        label: Youth Flight Canada
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Group photo, type: image, required: true }
+          - { name: names, label: Names in photo order, type: text, required: true }
+      - { name: silver, label: Silver Badge, component: recipient }
+      - { name: bronze, label: Bronze Badge, component: recipient }
+      - name: badges
+        label: A / B / C badges
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: photo, label: Portrait, type: image, required: true }
+          - { name: badges, label: Badges earned, type: string, required: true }

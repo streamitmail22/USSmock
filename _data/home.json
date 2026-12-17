@@ -1,0 +1,46 @@
+{
+  "title": "University Soaring Society",
+  "tagline": "Soaring to new destinations",
+  "intro": "The University Soaring Society partners with Toronto Soaring Club and Youth Flight Canada to make young aviators dreams take flight.",
+  "cover": "/images/CanadaDayWeekendUSSADMIN.JPG",
+  "flights": "1000+",
+  "pilots": 11,
+  "solo": "250+",
+  "faq": [
+    {
+      "question": "How do I become a member of the USS?",
+      "answer": "In order to become a successful candidate, the following criteria must be filled before consideration:\n\n1. Full-time student studying at Toronto Metropolitan University\n2. Under the age of 25\n3. Able to commit all weekends from May-August and at least one weekend per month once school resumes in September and October to soaring at Toronto Soaring Club.\n\nBased on these criteria, every fall, the USS (University Soaring Society) accepts applications to our potential team of flying members for the upcoming season. These applications will be reviewed by our team of executives in several rounds. If you are selected to ground school, you will also participate in simulator training on a weekly basis. Based on the performance of those undertaking simulator training and ground school, a final group of students will be selected to start flying at Toronto Soaring Club in May.",
+      "apply": true
+    },
+    {
+      "question": "How much time commitment is required?",
+      "answer": "As part of the USS program, there are two stages to training: the Winter, and Summer. These are outlined below.\n\nWinter Training (January-May)\n\nPlease be prepared to commit around five hours per week to ground school training. In addition between one to two hours per week will be required in our state of the art simulator program\n\nSummer Training (May-September)\n\nDuring the summer months, selected successful members of the USS will fly at Toronto Soaring Club. It is mandatory that all members are available to fly every weekend from May to August. On both days of each weekend, students will be expected to arrive at Toronto Soaring Club around 10:00 am, and will leave after the day concludes around 7:00 pm. Once school resumes in September and October, members will be expected to dedicate one weekend per month to soaring. Students are allowed and encouraged to sleep over at the airfield during the summer.",
+      "apply": true
+    },
+    {
+      "question": "Where does the USS fly?",
+      "answer": "Toronto Soaring Club is a long-established soaring club in Conn, Ontario. The USS is very fortunate to have a committed team of instructors and tow-pilots which allow members to achieve new heights in their soaring endeavors.",
+      "apply": false
+    },
+    {
+      "question": "Who is Youth Flight Canada?",
+      "answer": "The USS is very fortunate to have Youth Flight Canada (YFC) sponsor a large portion of the flying costs for our students. For the successful applicant, YFC will provide an initial $500 scholarship, and no flight time charges for UZH, an ASK-21. Further financial support will be provided upon approval by YFC.",
+      "apply": false
+    },
+    {
+      "question": "How much can I expect to pay to achieve my Glider Pilot License?",
+      "answer": "Given our scholarship program with Youth Flight Canada, our students have the opportunity to achieve their Glider Pilot License at a reduced cost. On top of the funding from YFC, we also encourage USS members to apply for various flying scholarships such as the RCAF Foundation ($1000), and SAC Bursaries ($500). It is important to note that the cost to achieve a glider pilot license varies depending on the progress of each student. With that being said, our free simulator program has been shown to reduce the average number of flights to solo to 25 flights (whereas the average without simulator training is between 35-45 flights). It is important to note that funding may change in the future. Currently, YFC will provide a $500 scholarship to successful applicants, along with no flight charges for UZH, an ASK-21. Based on the student’s performance, more funding may be granted. Advanced training (after achieving a Glider Pilot License) is similarly subsidized.",
+      "apply": true
+    },
+    {
+      "question": "Why should I join the USS?",
+      "answer": "We are the first student-led soaring society in all of Canada. The USS aims to make flying affordable for students interested in soaring to new heights. As a potential member of our team you will not only have the opportunity to achieve your government-issued glider pilot license, but also join a welcoming community of like-minded individuals.",
+      "apply": false
+    },
+    {
+      "question": "Which gliders do USS students fly, and how does training progress?",
+      "answer": "",
+      "apply": false
+    }
+  ]
+}

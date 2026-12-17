@@ -1,0 +1,29 @@
+<main class="uss-roster">
+  <h1>Achievements</h1>
+  {% assign awards = site.data.achievements %}
+  {% if awards.enabled %}
+    {% if awards.yfc.size > 0 %}
+      <h2>Youth Flight Canada</h2>
+      {% for group in awards.yfc %}
+        <figure>
+          <img class="uss-group-photo" src="{{ group.photo | remove_first: '/' | escape }}" alt="Youth Flight Canada recipients">
+          <figcaption>{{ group.names | escape | newline_to_br }}</figcaption>
+        </figure>
+      {% endfor %}
+    {% endif %}
+    {% assign categories = "silver,bronze,badges" | split: "," %}
+    {% for category in categories %}
+      {% assign recipients = awards[category] %}
+      {% if recipients.size > 0 %}
+        <h2>{% if category == "badges" %}A, B &amp; C Badges{% else %}{{ category | capitalize }} Badge{% endif %}</h2>
+        <div class="uss-people">
+          {% for person in recipients %}
+            {% include person.html %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <a href="Our-Team.html">Meet our team</a>
+  {% endif %}
+</main>

@@ -1,0 +1,28 @@
+<header class="uss-header u-grey-5">
+  <div class="uss-bar">
+    <a class="uss-brand" href="./" aria-label="University Soaring Society home">
+      <img src="images/USS-YFC-TSC-MERGED.png" alt="Toronto Soaring Club, USS and Youth Flight Canada">
+    </a>
+    <button class="uss-menu" type="button" aria-label="Menu" aria-controls="uss-nav" aria-expanded="false"></button>
+    <nav class="uss-nav" id="uss-nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="Apply-to-the-USS.html">Apply To USS</a>
+      <a href="Photos.html">Photos</a>
+      <div class="uss-group">
+        <a href="Our-Team.html">Our Team</a>
+        <details class="uss-team-menu">
+          <summary aria-label="Our Team submenu"></summary>
+          <div class="uss-sub">
+            {% if site.data.achievements.enabled %}
+              <a href="Achievements.html">Achievements</a>
+            {% endif %}
+            <a href="Publications.html">Publications</a>
+          </div>
+        </details>
+      </div>
+      <a href="Become-a-Sponsor.html">Become a Sponsor</a>
+      <a href="Contributor-Showcase.html">Contributor Showcase</a>
+      <a href="Contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
