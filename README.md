@@ -1,2 +1,19 @@
 # USSmock
-uss mock website
+
+[Open Pages CMS](https://app.pagescms.org/github/streamitmail22/USSmock/main) · [View the GitHub Pages preview](https://streamitmail22.github.io/USSmock/)
+
+This public repository hosts the USS preview. Save edits on `main` to update the preview after the GitHub Pages build. Check the [deployment history](https://github.com/streamitmail22/USSmock/actions) if the previous version is still visible. The production site is managed separately.
+
+## Editing in Pages CMS
+
+- **[Our Team](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/team)** — Expand a card to edit the name, position, photo or profile link. Put a second position on a new line. Drag cards into the desired order. The original Media and Operations vacancies are still listed alongside named officers. Remove the vacancy cards once the appointments are confirmed. Add general members with their year and committees, or group photos under Cohort photos.
+- **[Home and FAQs](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/home)** — Edit the cover, text, flight totals and questions. An empty answer hides a question, including the draft fleet question. Select “Also show on Apply to USS” to share an answer across both pages.
+- **[Apply to USS](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/apply)** — Edit the announcement and cover. A full HTTPS form link enables the application button. Clear the link when applications close.
+- **[Photos](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/photos)** — Reorder or replace slideshow and gallery photos independently. Keep at least one slideshow image. Use the media library to upload photos approved for public use. Removing a file from the library may break other pages.
+- **[Achievements](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/achievements)** — Add YFC group photos with names in photo order, Silver and Bronze recipients, and each member’s A/B/C badges. Enable the menu link when ready. Hidden content remains visible in GitHub.
+
+## Website files
+
+GitHub Pages builds the Jekyll templates from the root of `main`. The fields in `.pages.yml` correspond to the JSON files in `_data`. Shared templates live in `_includes`. For a local build with Jekyll installed, run `jekyll serve` from the repository root. Opening the HTML source directly will show Liquid template tags.
+
+The original Nicepage project archives, previous versions and model files are preserved in Git and excluded from the preview. The original domain file is stored in `_production/CNAME`. Keep the mock repository's custom domain blank.

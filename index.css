@@ -197,7 +197,7 @@
 }
 
 .u-section-4 .u-sheet-1 {
-  min-height: 503px;
+  min-height: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -312,7 +312,7 @@
 
 @media (max-width: 991px) {
   .u-section-4 .u-sheet-1 {
-    min-height: 742px;
+    min-height: 0;
   }
 
   .u-section-4 .u-repeater-1 {
@@ -346,11 +346,11 @@
 
 @media (max-width: 575px) {
   .u-section-4 .u-sheet-1 {
-    min-height: 820px;
+    min-height: 0;
   }
 
   .u-section-4 .u-text-1 {
-    width: 340px;
+    width: 100%;
   }
 
   .u-section-4 .u-repeater-1 {

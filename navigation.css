@@ -4,7 +4,7 @@
   --ice: #edf5fb;
   --line: #d7e2ec;
   --page: min(90%, 1200px);
-  scroll-padding-top: 96px;
+  scroll-padding-top: 108px;
 }
 body { margin: 0; }
 .uss-header {
@@ -12,8 +12,8 @@ body { margin: 0; }
   font: 1rem/1.6 "Open Sans", Arial, sans-serif;
   text-align: left;
 }
-:is(.uss-header) * { box-sizing: border-box; }
-:is(.uss-header) :focus-visible {
+.uss-header * { box-sizing: border-box; }
+.uss-header :focus-visible {
   outline: 3px solid #ef9e21;
   outline-offset: 3px;
 }
@@ -35,8 +35,8 @@ body { margin: 0; }
   margin: auto;
   justify-content: space-between;
 }
-.uss-brand img { display: block; width: clamp(224px, 25vw, 334px); }
-.uss-nav { gap: clamp(14px, 1.8vw, 32px); font-size: clamp(.9rem, 1.25vw, 1rem); }
+.uss-brand img { display: block; width: clamp(224px, 24vw, 334px); }
+.uss-nav { gap: clamp(14px, 1.65vw, 32px); font-size: clamp(.9rem, 1.14vw, 1rem); }
 .uss-header a {
   display: block;
   color: inherit;
@@ -113,7 +113,7 @@ body { margin: 0; }
     background: currentColor;
     box-shadow: 0 7px, 0 -7px;
   }
-  .uss-menu[aria-expanded=true]::before { content: "Ã—"; box-shadow: none; background: none; height: auto; font: 32px/1 Arial; }
+  .uss-menu[aria-expanded=true]::before { content: "\00d7"; box-shadow: none; background: none; height: auto; font: 32px/1 Arial; }
   .interactive .uss-menu[aria-expanded=false] + .uss-nav { display: none; }
   .uss-nav > * + * { border-top: 1px solid var(--line); }
   .uss-group { display: block; position: relative; }
@@ -121,4 +121,15 @@ body { margin: 0; }
   .uss-team-menu { position: static; }
   .uss-header summary { position: absolute; right: 0; top: 0; width: 46px; height: 47px; }
   .uss-sub { position: static; box-shadow: none; background: var(--ice); padding: 0; margin-bottom: 10px; }
+}
+
+@media (min-width: 1121px) {
+  .uss-nav a { white-space: nowrap; }
+}
+@media (max-width: 1120px) {
+  :root { scroll-padding-top: 74px; }
+}
+@media (max-width: 575px) {
+  body.u-body .u-sheet { width: min(92%, 420px); }
+  body.u-body .u-footer .u-sheet { min-height: 0; padding-bottom: 22px; }
 }
