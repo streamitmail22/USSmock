@@ -17,7 +17,7 @@
   text-align: left;
 }
 #sec-2e39 .uss-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-#sec-2e39 .u-btn { margin: 0; padding: 16px 32px; font-weight: 700; letter-spacing: 1px; font-size: 1.15rem; text-transform: uppercase; }
+#sec-2e39 .u-btn { margin: 0; padding: 16px 32px; font-weight: 700; letter-spacing: 1px; font-size: 1.25rem; text-transform: uppercase; }
 #sec-2e39 .uss-apply { border: 2px solid white; border-radius: 50px; }
 @media (max-width: 991px) {
   #sec-2e39 .u-sheet-1 { min-height: clamp(480px, 77svh, 660px); }
@@ -243,4 +243,11 @@
 @media (max-width: 575px) {
   .uss-stat { flex-basis: 100%; }
   .uss-stat h3 { --number-size: min(3.75rem, 22.85cqi); }
+}
+
+/* Nicepage's original 10% zoom, scoped to the home photo strip. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #carousel-4891 .u-gallery-item { overflow: hidden; }
+  #carousel-4891 .u-back-slide { transition: transform 500ms ease !important; }
+  #carousel-4891 .u-gallery-item:hover .u-back-slide { transform: scale(var(--effect-scale, 1.1)); }
 }

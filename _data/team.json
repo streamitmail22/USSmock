@@ -85,5 +85,18 @@
     }
   ],
   "general": [],
-  "cohorts": []
+  "cohorts": [],
+  "generalHeading": "USS General Members",
+  "ussTitle": "University Soaring Society",
+  "clubTitle": "Toronto Soaring Club",
+  "yfcTitle": "Youth Flight Canada",
+  "facebookLabel": "Visit their Facebook:",
+  "facebookName": "Toronto Soaring Club",
+  "clubLabel": "Visit their Website:",
+  "clubName": "Toronto Soaring Club",
+  "yfcLabel": "Visit their Website:",
+  "yfcName": "Youth Flight Canada",
+  "ussIntro": "The USS is a student group at Toronto Metropolitan University which allows aviators dreams to take flight. With a comprehensive program involving simulator training, radio licensing, and instruction, the USS allows students to achieve their Government issued glider pilot license at a reduced cost.",
+  "clubIntro": "Toronto Soaring Club is a long-established soaring club west of Orangeville with a proud history. The USS is grateful to have the support of Toronto Soaring Club in developing the next generation of glider pilots.",
+  "yfcIntro": "For more than 20 years, YFC has focused on granting scholarships to offset the high cost of entering aviation. Their work focuses on providing scholarships to dedicated students pursuing their education, while achieving aviation licensing."
 }

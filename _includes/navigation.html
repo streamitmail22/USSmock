@@ -5,24 +5,24 @@
     </a>
     <button class="uss-menu" type="button" aria-label="Menu" aria-controls="uss-nav" aria-expanded="false"></button>
     <nav class="uss-nav" id="uss-nav" aria-label="Main">
-      <a href="./">Home</a>
-      <a href="Apply-to-the-USS.html">Apply To USS</a>
-      <a href="Photos.html">Photos</a>
+      <a href="./"><span {% include text-style.html styles=site.data.shared.styles target="Home" %}>{{ site.data.shared.home | escape }}</span></a>
+      <a href="Apply-to-the-USS.html"><span {% include text-style.html styles=site.data.shared.styles target="Apply To USS" %}>{{ site.data.shared.apply | escape }}</span></a>
+      <a href="Photos.html"><span {% include text-style.html styles=site.data.shared.styles target="Photos" %}>{{ site.data.shared.photos | escape }}</span></a>
       <div class="uss-group">
-        <a href="Our-Team.html">Our Team</a>
+        <a href="Our-Team.html"><span {% include text-style.html styles=site.data.shared.styles target="Our Team" %}>{{ site.data.shared.team | escape }}</span></a>
         {% if site.data.achievements.enabled %}
           <details class="uss-team-menu">
             <summary aria-label="Our Team submenu"></summary>
             <div class="uss-sub">
-              <a href="Achievements.html">Achievements</a>
+              <a href="Achievements.html"><span {% include text-style.html styles=site.data.shared.styles target="Achievements" %}>{{ site.data.shared.achievements | escape }}</span></a>
             </div>
           </details>
         {% endif %}
       </div>
-      <a href="Publications.html">Publications</a>
-      <a href="Become-a-Sponsor.html">Become a Sponsor</a>
-      <a href="Contributor-Showcase.html">Contributor Showcase</a>
-      <a href="Contact.html">Contact</a>
+      <a href="Publications.html"><span {% include text-style.html styles=site.data.shared.styles target="Publications" %}>{{ site.data.shared.publications | escape }}</span></a>
+      <a href="Become-a-Sponsor.html"><span {% include text-style.html styles=site.data.shared.styles target="Become a Sponsor" %}>{{ site.data.shared.sponsors | escape }}</span></a>
+      <a href="Contributor-Showcase.html"><span {% include text-style.html styles=site.data.shared.styles target="Contributor Showcase" %}>{{ site.data.shared.contributors | escape }}</span></a>
+      <a href="Contact.html"><span {% include text-style.html styles=site.data.shared.styles target="Contact" %}>{{ site.data.shared.contact | escape }}</span></a>
     </nav>
   </div>
 </header>

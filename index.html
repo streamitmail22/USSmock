@@ -22,17 +22,18 @@ layout: null
     <meta property="og:type" content="website">
   <meta data-intl-tel-input-cdn-path="intlTelInput/">    <link rel="stylesheet" href="navigation.css?v={{ site.github.build_revision }}">
     <script defer src="navigation.js?v={{ site.github.build_revision }}"></script>
+    <script defer src="faq-and-counts.js?v={{ site.github.build_revision }}"></script>
 </head>
   <body data-home-page="Home.html" data-home-page-title="Home" data-path-to-root="./" data-include-products="true" class="u-body u-clearfix u-xl-mode" data-lang="en">
     {% include navigation.html %}
     <section class="u-clearfix u-image u-shading u-uploaded-video u-section-1" id="sec-2e39" style="background-image: linear-gradient(#0006, #0006), url('{{ site.data.home.cover | remove_first: "/" | escape }}')" data-image-width="4032" data-image-height="3024">
       <div class="u-clearfix u-sheet u-sheet-1">
-        <h1 class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-xl u-align-right-lg u-text u-text-1">{{ site.data.home.title | escape }}</h1>
-        <p class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-lg u-align-left-xl u-large-text u-text u-text-variant u-text-2"> {{ site.data.home.tagline | escape }}</p>
-        <p class="u-align-center-xs u-align-left-lg u-align-left-md u-align-left-sm u-align-left-xl u-large-text u-text u-text-variant u-text-3"> {{ site.data.home.intro | escape }}</p>
+        <h1 class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-xl u-align-right-lg u-text u-text-1"><span {% include text-style.html styles=site.data.home.styles target="Title" %}>{{ site.data.home.title | escape }}</span></h1>
+        <p class="u-align-center-md u-align-center-sm u-align-center-xs u-align-left-lg u-align-left-xl u-large-text u-text u-text-variant u-text-2"> <span {% include text-style.html styles=site.data.home.styles target="Tagline" %}>{{ site.data.home.tagline | escape }}</span></p>
+        <p class="u-align-center-xs u-align-left-lg u-align-left-md u-align-left-sm u-align-left-xl u-large-text u-text u-text-variant u-text-3"> <span {% include text-style.html styles=site.data.home.styles target="Introduction" %}>{{ site.data.home.intro | escape }}</span></p>
         <div class="uss-actions">
-        <a href="#sec-0012" data-page-id="63961622" class="u-active-white u-align-left u-border-2 u-border-active-white u-border-hover-white u-border-white u-btn u-btn-round u-button-style u-hover-white u-none u-radius-50 u-btn-1">Learn more</a>
-        <a class="u-btn u-button-style u-white u-radius-50 uss-apply" href="Apply-to-the-USS.html">Apply to USS</a>
+        <a href="#sec-0012" data-page-id="63961622" class="u-active-white u-align-left u-border-2 u-border-active-white u-border-hover-white u-border-white u-btn u-btn-round u-button-style u-hover-white u-none u-radius-50 u-btn-1"><span {% include text-style.html styles=site.data.home.styles target="Learn more button" %}>{{ site.data.home.learnLabel | escape }}</span></a>
+        <a class="u-btn u-button-style u-white u-radius-50 uss-apply" href="Apply-to-the-USS.html"><span {% include text-style.html styles=site.data.home.styles target="Apply button" %}>{{ site.data.home.applyLabel | escape }}</span></a>
         </div>
       </div>
     </section>
@@ -71,8 +72,8 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
     </section>
     <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="sec-0012">
       <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1"> Commonly asked questions</h2>
-        <p class="u-align-center u-text u-text-default u-text-2">Please refer to the contact page if you have any specific questions or inquiries </p>
+        <h2 class="u-align-center u-text u-text-default u-text-1"> <span {% include text-style.html styles=site.data.home.styles target="FAQ heading" %}>{{ site.data.home.faqHeading | escape }}</span></h2>
+        <p class="u-align-center u-text u-text-default u-text-2"><span {% include text-style.html styles=site.data.home.styles target="FAQ introduction" %}>{{ site.data.home.faqNote | escape }}</span> </p>
         <div class="u-accordion u-expanded-width u-faq u-spacing-10 u-accordion-1">
           {% include faq.html %}
         </div>
@@ -81,12 +82,12 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
     {% if site.data.home.statistics.size > 0 %}
     <section class="u-align-center u-custom-color-2 u-section-4" id="carousel_67b0" aria-labelledby="statistics-title">
       <div class="u-sheet">
-        <h2 id="statistics-title">Our History in Numbers</h2>
+        <h2 id="statistics-title"><span {% include text-style.html styles=site.data.home.styles target="Statistics heading" %}>{{ site.data.home.statsHeading | escape }}</span></h2>
         <div class="uss-statistics">
           {% for stat in site.data.home.statistics %}
-            <div class="uss-stat u-radius-50 u-shape-round u-white">
-              <h3 class="u-text-palette-2-light-1" style="--characters: {{ stat.value | size | at_least: 7 }}">{{ stat.value | escape }}</h3>
-              <p>{{ stat.label | escape }}</p>
+            <div class="uss-stat u-radius-50 u-shape-round u-white" style="--characters: {{ stat.value | size | at_least: 7 }}">
+              <h3 class="u-text-palette-2-light-1" data-count {% include text-style.html styles=stat.styles target="Number" %}>{{ stat.value | escape }}</h3>
+              <p {% include text-style.html styles=stat.styles target="Label" %}>{{ stat.label | escape }}</p>
             </div>
           {% endfor %}
         </div>

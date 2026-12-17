@@ -56,5 +56,10 @@
       "question": "Which gliders do USS students fly, and how does training progress?",
       "apply": false
     }
-  ]
+  ],
+  "learnLabel": "Learn more",
+  "applyLabel": "Apply to USS",
+  "faqHeading": "Commonly asked questions",
+  "faqNote": "Please refer to the contact page if you have any specific questions or inquiries",
+  "statsHeading": "Our History in Numbers"
 }

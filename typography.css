@@ -1,4 +1,4 @@
-/* Disable decorative motion. Contact.css opts its two panels into an entrance. */
+/* Only the contact panels and home photo strip opt back into CSS motion. */
 .u-body *, .u-body *::before, .u-body *::after {
   transition: none !important;
   animation: none;
@@ -56,3 +56,14 @@ body.u-body,
 @media (max-width: 575px) {
   :root { --uss-copy-size: 1rem; }
 }
+
+/* Optional phone size can be used independently of the desktop override. */
+@media (max-width: 575px) {
+  body.u-body [style*="--phone-size:"] {
+    --phone-override: var(--phone-size);
+    font-size: var(--phone-size) !important;
+  }
+}
+.uss-question { gap: 12px; }
+.uss-question .u-accordion-link-text { overflow-wrap: anywhere; min-width: 0; }
+.u-faq details[open] .uss-question .u-accordion-link-icon { transform: rotate(45deg); }

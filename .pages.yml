@@ -3,6 +3,29 @@ media:
   output: /images
 
 components:
+  typography:
+    label: Appearance
+    type: object
+    fields:
+      - name: font
+        label: Font
+        type: select
+        options:
+          values: [Roboto, Open Sans, Arial, Georgia, Verdana, Times New Roman]
+      - { name: size, label: Size in pixels, type: number, options: { min: 10, max: 120 } }
+      - { name: mobile, label: Phone size in pixels, type: number, options: { min: 10, max: 80 } }
+      - name: weight
+        label: Weight
+        type: select
+        options:
+          values: ["300", "400", "500", "600", "700", "800", "900"]
+      - { name: slant, label: Style, type: select, options: { values: [normal, italic] } }
+      - name: color
+        label: Text color
+        type: string
+        description: "Use six hex digits such as #FFFFFF or #111111."
+      - { name: opacity, label: Opacity (0 to 100 percent), type: number, options: { min: 0, max: 100 } }
+      - { name: shadow, label: Text shadow, type: select, options: { values: [none, soft] } }
   recipient:
     type: object
     list:
@@ -12,6 +35,22 @@ components:
     fields:
       - { name: name, label: Full name, type: string, required: true }
       - { name: photo, label: Portrait, type: image, required: true }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Name]
+          - { name: format, component: typography }
 
 content:
   - name: team
@@ -20,6 +59,19 @@ content:
     path: _data/team.json
     format: json
     fields:
+      - { name: generalHeading, label: General heading, type: string, required: true }
+      - { name: ussTitle, label: USS title, type: string, required: true }
+      - { name: clubTitle, label: Club title, type: string, required: true }
+      - { name: yfcTitle, label: YFC title, type: string, required: true }
+      - { name: facebookLabel, label: Facebook label, type: string, required: true }
+      - { name: facebookName, label: Facebook link text, type: string, required: true }
+      - { name: clubLabel, label: Club website label, type: string, required: true }
+      - { name: clubName, label: Club link text, type: string, required: true }
+      - { name: yfcLabel, label: YFC website label, type: string, required: true }
+      - { name: yfcName, label: YFC link text, type: string, required: true }
+      - { name: ussIntro, label: USS introduction, type: text, required: true }
+      - { name: clubIntro, label: Club introduction, type: text, required: true }
+      - { name: yfcIntro, label: YFC introduction, type: text, required: true }
       - { name: heading, label: Team heading, type: string, required: true }
       - { name: cover, label: Cover photo, type: image, required: true }
       - name: members
@@ -35,6 +87,22 @@ content:
           - { name: title, label: Position, type: text, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
           - { name: profile, label: Profile link (https), type: string }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name, Position]
+              - { name: format, component: typography }
       - name: general
         label: USS General Members
         type: object
@@ -45,15 +113,65 @@ content:
         fields:
           - { name: name, label: Full name, type: string, required: true }
           - { name: year, label: Cohort year, type: number, default: 2026, required: true }
+          - { name: suffix, label: Text after year, type: string, default: member }
           - { name: committees, label: Committees, type: text }
           - { name: photo, label: Portrait, type: image }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name, Year, Committees]
+              - { name: format, component: typography }
       - name: cohorts
         label: Cohort photos
         type: object
         list: true
         fields:
+          - { name: suffix, label: Text after year, type: string, default: members }
           - { name: year, label: Year, type: number, required: true }
           - { name: photo, label: Group photo, type: image, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Heading]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Team heading, General heading, USS title, Club title, YFC title, Facebook label, Facebook link text, Club website label, Club link text, YFC website label, YFC link text, USS introduction, Club introduction, YFC introduction]
+          - { name: format, component: typography }
 
   - name: home
     label: Home and FAQs
@@ -61,6 +179,11 @@ content:
     path: _data/home.json
     format: json
     fields:
+      - { name: learnLabel, label: Learn more button, type: string, required: true }
+      - { name: applyLabel, label: Apply button, type: string, required: true }
+      - { name: faqHeading, label: FAQ heading, type: string, required: true }
+      - { name: faqNote, label: FAQ introduction, type: string, required: true }
+      - { name: statsHeading, label: Statistics heading, type: string, required: true }
       - { name: title, label: Title, type: string, required: true }
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Introduction, type: text }
@@ -80,6 +203,22 @@ content:
             required: true
             description: Enter the number as it should appear, including any plus or percent sign.
           - { name: label, label: Label, type: string, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Number, Label]
+              - { name: format, component: typography }
       - name: faq
         label: Frequently asked questions
         description: Leave the answer blank to hide a question. Check the box to also show it on the application page.
@@ -92,6 +231,38 @@ content:
           - { name: question, label: Question, type: string, required: true }
           - { name: answer, label: Answer, type: text }
           - { name: apply, label: Also show on Apply to USS, type: boolean, default: false }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Question, Answer]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Title, Tagline, Introduction, Learn more button, Apply button, FAQ heading, FAQ introduction, Statistics heading]
+          - { name: format, component: typography }
 
   - name: apply
     label: Apply to USS
@@ -99,12 +270,30 @@ content:
     path: _data/apply.json
     format: json
     fields:
+      - { name: formLabel, label: Form button, type: string, required: true }
+      - { name: eligibility, label: Eligibility heading, type: string, required: true }
       - { name: status, label: Application announcement, type: text, required: true }
       - name: url
         label: Application form link
         type: string
         description: Enter the full https link when applications open. Clear it to hide the button.
       - { name: cover, label: Cover photo, type: image, required: true }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Application announcement, Form button, Eligibility heading]
+          - { name: format, component: typography }
 
   - name: photos
     label: Photos
@@ -112,6 +301,9 @@ content:
     path: _data/photos.json
     format: json
     fields:
+      - { name: videosHeading, label: Video heading, type: string, required: true }
+      - { name: wing, label: Wing video caption, type: string, required: true }
+      - { name: tow, label: Tow video caption, type: string, required: true }
       - name: featured
         label: Slideshow
         type: image
@@ -119,6 +311,22 @@ content:
           min: 1
         required: true
       - { name: gallery, label: Photo gallery, type: image, list: true }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Video heading, Wing video caption, Tow video caption]
+          - { name: format, component: typography }
 
   - name: achievements
     label: Achievements
@@ -126,6 +334,12 @@ content:
     path: _data/achievements.json
     format: json
     fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: yfcHeading, label: YFC heading, type: string, required: true }
+      - { name: silverHeading, label: Silver heading, type: string, required: true }
+      - { name: bronzeHeading, label: Bronze heading, type: string, required: true }
+      - { name: badgesHeading, label: Badges heading, type: string, required: true }
+      - { name: teamLabel, label: Team link, type: string, required: true }
       - name: enabled
         label: Show Achievements under Our Team
         description: Turn on when the awards are ready. All saved content is in the public repository even when this is off.
@@ -138,6 +352,22 @@ content:
         fields:
           - { name: photo, label: Group photo, type: image, required: true }
           - { name: names, label: Names in photo order, type: text, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Names]
+              - { name: format, component: typography }
       - { name: silver, label: Silver Badge, component: recipient }
       - { name: bronze, label: Bronze Badge, component: recipient }
       - name: badges
@@ -148,6 +378,38 @@ content:
           - { name: name, label: Full name, type: string, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
           - { name: badges, label: Badges earned, type: string, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name, Badges]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Heading, YFC heading, Silver heading, Bronze heading, Badges heading, Team link]
+          - { name: format, component: typography }
 
   - name: sponsors
     label: Become a Sponsor
@@ -176,7 +438,60 @@ content:
           - { name: logo, label: Logo, type: image, required: true }
           - { name: url, label: Website (https), type: string, description: Enter a full URL starting with https:// or leave blank. }
           - { name: description, label: Featured sponsor description, type: text, description: Add text to give this sponsor a full row with its name and description. }
-      - { name: names, label: Names without logos or links, type: string, list: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name, Description]
+              - { name: format, component: typography }
+      - name: names
+        label: Names without logos or links
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Heading, Donation introduction, Donation link, Inquiry, Email, Closing, Sponsors heading]
+          - { name: format, component: typography }
 
   - name: contributors
     label: Contributor Showcase
@@ -200,6 +515,38 @@ content:
           - { name: name, label: Full name, type: string, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
           - { name: title, label: Roles (one per line), type: text }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Name, Roles]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Heading, Supporters heading, Introduction]
+          - { name: format, component: typography }
 
   - name: publications
     label: Publications
@@ -221,6 +568,38 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: description, label: Description, type: text }
           - { name: url, label: Publication link (https), type: string, required: true }
+          - name: styles
+            label: Text styles
+            description: Add a style only for text you want to change. Remove it to restore the original.
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{target}"
+            fields:
+              - name: target
+                label: Text to change
+                type: select
+                required: true
+                options:
+                  values: [Title, Description, Link]
+              - { name: format, component: typography }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Heading, List heading]
+          - { name: format, component: typography }
 
   - name: contact
     label: Contact
@@ -228,6 +607,12 @@ content:
     path: _data/contact.json
     format: json
     fields:
+      - { name: nameHint, label: Name placeholder, type: string, required: true }
+      - { name: emailHint, label: Email placeholder, type: string, required: true }
+      - { name: messageHint, label: Message placeholder, type: string, required: true }
+      - { name: nameLabel, label: Name field label, type: string, required: true }
+      - { name: emailLabel, label: Email field label, type: string, required: true }
+      - { name: messageLabel, label: Message field label, type: string, required: true }
       - { name: heading, label: Heading, type: string, required: true }
       - { name: cover, label: Background photo, type: image, required: true }
       - { name: photo, label: Side photo, type: image, required: true }
@@ -241,3 +626,52 @@ content:
       - { name: submit, label: Submit button, type: string, required: true }
       - { name: success, label: Confirmation message, type: text, required: true }
       - { name: error, label: Error message, type: text, required: true }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Heading, Name field, Email field, Message field, Submit button, Confirmation, Error]
+          - { name: format, component: typography }
+
+  - name: shared
+    label: Navigation and footer
+    type: file
+    path: _data/shared.json
+    format: json
+    fields:
+      - { name: home, label: Home, type: string, required: true }
+      - { name: apply, label: Apply To USS, type: string, required: true }
+      - { name: photos, label: Photos, type: string, required: true }
+      - { name: team, label: Our Team, type: string, required: true }
+      - { name: achievements, label: Achievements, type: string, required: true }
+      - { name: publications, label: Publications, type: string, required: true }
+      - { name: sponsors, label: Become a Sponsor, type: string, required: true }
+      - { name: contributors, label: Contributor Showcase, type: string, required: true }
+      - { name: contact, label: Contact, type: string, required: true }
+      - { name: footer, label: Footer, type: string, required: true }
+      - name: styles
+        label: Text styles
+        description: Add a style only for text you want to change. Remove it to restore the original.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{target}"
+        fields:
+          - name: target
+            label: Text to change
+            type: select
+            required: true
+            options:
+              values: [Home, Apply To USS, Photos, Our Team, Achievements, Publications, Become a Sponsor, Contributor Showcase, Contact, Footer]
+          - { name: format, component: typography }

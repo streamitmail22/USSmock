@@ -1,0 +1,25 @@
+{%- comment -%}Only output explicit overrides. No editable field accepts raw CSS.{%- endcomment -%}
+{%- assign selected_format = nil -%}
+{%- for entry in include.styles -%}
+  {%- if entry.target == include.target -%}
+    {%- assign selected_format = entry.format -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if selected_format -%}
+  {%- assign fonts = 'Roboto,Open Sans,Arial,Georgia,Verdana,Times New Roman' | split: ',' -%}
+  {%- assign weights = '300,400,500,600,700,800,900' | split: ',' -%}
+  {%- assign weight = selected_format.weight | append: '' -%}
+  {%- assign hex = selected_format.color | remove_first: '#' | downcase -%}
+  {%- assign invalid = hex | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f' -%}
+  {%- capture declarations -%}
+    {%- if fonts contains selected_format.font -%}font-family:'{{ selected_format.font }}', Arial, sans-serif !important;{%- endif -%}
+    {%- if weights contains weight -%}font-weight:{{ weight }} !important;{%- endif -%}
+    {%- if selected_format.size and selected_format.size != '' -%}font-size:var(--phone-override, {{ selected_format.size | plus: 0 | at_least: 10 | at_most: 120 }}px) !important;{%- endif -%}
+    {%- if selected_format.mobile and selected_format.mobile != '' -%}--phone-size:{{ selected_format.mobile | plus: 0 | at_least: 10 | at_most: 80 }}px;{%- endif -%}
+    {%- if selected_format.slant == 'italic' or selected_format.slant == 'normal' -%}font-style:{{ selected_format.slant }} !important;{%- endif -%}
+    {%- if invalid == '' and hex.size == 6 -%}color:#{{ hex }} !important;{%- endif -%}
+    {%- if selected_format.opacity and selected_format.opacity != '' -%}opacity:{{ selected_format.opacity | plus: 0 | at_least: 0 | at_most: 100 | divided_by: 100.0 }} !important;{%- endif -%}
+    {%- if selected_format.shadow == 'none' -%}text-shadow:none !important;{%- elsif selected_format.shadow == 'soft' -%}text-shadow:0 2px 5px #0006 !important;{%- endif -%}
+  {%- endcapture -%}
+  {%- unless declarations == '' -%}style="{{ declarations }}"{%- endunless -%}
+{%- endif -%}

@@ -17,6 +17,12 @@ This public repository hosts the USS preview. Save edits on `main` to update the
 - **[Publications](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/publications)** — Add, reorder and edit publication titles, summaries and HTTPS links.
 - **[Contact](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/contact)** — Update the pictures, form messages and shared email and social links. The public address also appears on the sponsor page. The form still delivers through the existing Nicepage service.
 
+### Editing text and appearance
+
+Edit page copy in its page editor. The shared questions on Home and Apply live under **Home and FAQs**. Menu labels and the copyright line live under **Navigation and footer**. Open a list item to edit its individual text and styling.
+
+Under **Text styles**, choose **Add item** and select **Text to change**. Fill in only the appearance settings you want to override. Font sizes use pixels. Phone size applies up to 575 pixels wide. Color takes six hexadecimal digits, such as `#FFFFFF`. Opacity ranges from 0 (invisible) to 100 (fully visible). Use one style per target. If you add duplicates, the last wins. Remove a style entry and save to restore that text’s original appearance.
+
 ## Website files
 
 GitHub Pages builds the Jekyll templates from the root of `main`. The fields in `.pages.yml` correspond to the JSON files in `_data`. Shared templates live in `_includes`. For a local build with Jekyll installed, run `jekyll serve` from the repository root. Opening the HTML source directly will show Liquid template tags.

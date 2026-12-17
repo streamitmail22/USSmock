@@ -30,7 +30,7 @@ layout: null
     <section class="u-align-center u-clearfix u-container-align-center u-image u-shading u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-section-1" id="sec-fbcb" style="background-image: linear-gradient(#00000026, #00000026), url('{{ content.cover | remove_first: '/' | escape }}')" data-image-width="2536" data-image-height="1006">
       <div class="u-border-2 u-border-grey-75 u-container-style u-group u-radius u-shape-round u-white u-group-1">
         <div class="u-container-layout u-valign-middle-xs u-container-layout-1">
-          <h2 class="u-align-center u-text u-text-body-color u-text-1">{{ content.heading | escape }}</h2>
+          <h2 class="u-align-center u-text u-text-body-color u-text-1" {% include text-style.html styles=content.styles target="Heading" %}>{{ content.heading | escape }}</h2>
         </div>
       </div>
     </section>
@@ -41,8 +41,8 @@ layout: null
             <div class="u-layout-row" style="">
               <div class="u-align-center u-container-align-center u-container-style u-layout-cell u-left-cell u-size-30 u-size-xs-60 u-white u-layout-cell-1" src="">
                 <div class="u-container-layout u-container-layout-1"><span class="u-align-center u-file-icon u-icon u-icon-circle u-palette-1-base u-icon-1"><img src="images/1755419.png" alt=""></span>
-                  <h2 class="u-align-center u-text u-text-1">{{ content.subheading | escape }}</h2>
-                  <p class="u-align-center u-text u-text-2">{{ content.intro | escape | newline_to_br }}</p>
+                  <h2 class="u-align-center u-text u-text-1" {% include text-style.html styles=content.styles target="Supporters heading" %}>{{ content.subheading | escape }}</h2>
+                  <p class="u-align-center u-text u-text-2" {% include text-style.html styles=content.styles target="Introduction" %}>{{ content.intro | escape | newline_to_br }}</p>
                 </div>
               </div>
               <div class="u-align-center u-container-align-center u-container-style u-image u-image-round u-layout-cell u-radius u-right-cell u-size-30 u-size-xs-60 u-image-1" src="" style="background-image: url('{{ content.photo | remove_first: '/' | escape }}')" data-image-height="820">
@@ -60,8 +60,8 @@ layout: null
             <figure class="u-white">
               <img loading="lazy" src="{{ person.photo | remove_first: '/' | escape }}" alt="{{ person.name | escape }}">
               <figcaption>
-                <h5>{{ person.name | escape }}</h5>
-                <h6>{{ person.title | escape | newline_to_br }}</h6>
+                <h5 {% include text-style.html styles=person.styles target="Name" %}>{{ person.name | escape }}</h5>
+                <h6 {% include text-style.html styles=person.styles target="Roles" %}>{{ person.title | escape | newline_to_br }}</h6>
               </figcaption>
             </figure>
           {% endfor %}

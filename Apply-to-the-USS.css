@@ -6,7 +6,7 @@
   min-height: clamp(360px, 64vw, 840px);
   padding-block: 32px;
 }
-#sec-1fa0 h1 { font-size: clamp(1.9rem, 5vw, 4.8rem); margin: 0; text-shadow: 0 2px 8px #000a; }
+#sec-1fa0 h1 { margin: 0; text-shadow: none; overflow-wrap: anywhere; }
 #sec-1fa0 .u-text-2 { margin-top: auto; padding-top: 40px; }
 #sec-1fa0 .u-btn { margin: 24px auto 0; }
 #sec-192d .u-sheet-1 { min-height: 0; }

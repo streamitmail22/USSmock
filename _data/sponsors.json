@@ -31,8 +31,14 @@
     }
   ],
   "names": [
-    "Petersen Turofsky Charitable Foundation",
-    "Sutcliffe Family Foundation",
-    "Wayne Hewison"
+    {
+      "name": "Petersen Turofsky Charitable Foundation"
+    },
+    {
+      "name": "Sutcliffe Family Foundation"
+    },
+    {
+      "name": "Wayne Hewison"
+    }
   ]
 }

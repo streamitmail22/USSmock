@@ -27,22 +27,22 @@ layout: null
   <body data-path-to-root="./" data-include-products="true" class="u-body u-image u-xl-mode" data-lang="en" style="background-position: 50% 50%; background-image: url(&quot;images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.JPG&quot;);">
     {% include navigation.html %}
     {% assign content = site.data.sponsors %}
-    <section class="u-align-center u-image u-shading u-section-1" id="sec-1fa0" style="background-image: linear-gradient(#0004, #0004), url('{{ content.cover | remove_first: '/' | escape }}')" >
+    <section class="u-align-center u-image u-shading u-section-1" id="sec-1fa0" style="background-image: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)), url('{{ content.cover | remove_first: '/' | escape }}')" >
       <div class="u-sheet">
-        <h1 class="u-title u-text-body-alt-color"><b>{{ content.heading | escape }}</b></h1>
-        <h3 class="u-text-body-alt-color"><b>{{ content.intro | escape | newline_to_br }}</b></h3>
+        <h1 class="u-title u-text-body-alt-color"><b {% include text-style.html styles=content.styles target="Heading" %}>{{ content.heading | escape }}</b></h1>
+        <h3 class="u-text-body-alt-color"><b {% include text-style.html styles=content.styles target="Donation introduction" %}>{{ content.intro | escape | newline_to_br }}</b></h3>
         {% assign scheme = content.donationUrl | slice: 0, 8 %}
         {% if scheme == "https://" %}
-          <a class="uss-donation u-text-palette-1-base" href="{{ content.donationUrl | escape }}" target="_blank" rel="noopener">{{ content.donationLabel | escape }}</a>
+          <a class="uss-donation u-text-palette-1-base" href="{{ content.donationUrl | escape }}" target="_blank" rel="noopener" {% include text-style.html styles=content.styles target="Donation link" %}>{{ content.donationLabel | escape }}</a>
         {% endif %}
-        <h3 class="u-text-body-alt-color"><b>{{ content.inquiry | escape }}
-          <a class="u-text-palette-1-base" href="mailto:{{ site.data.contact.email | escape }}">{{ site.data.contact.email | escape }}</a>.
-          {{ content.closing | escape }}</b></h3>
-        <h1 class="u-title u-text-body-alt-color"><b>{{ content.sponsorsHeading | escape }}</b></h1>
+        <h3 class="u-text-body-alt-color"><b><span {% include text-style.html styles=content.styles target="Inquiry" %}>{{ content.inquiry | escape }}</span>
+          <a class="u-text-palette-1-base" href="mailto:{{ site.data.contact.email | escape }}" {% include text-style.html styles=content.styles target="Email" %}>{{ site.data.contact.email | escape }}</a>.
+          <span {% include text-style.html styles=content.styles target="Closing" %}>{{ content.closing | escape }}</span></b></h3>
       </div>
     </section>
     <section class="u-align-center u-grey-5 u-section-2" id="sec-b039">
       <div class="u-sheet">
+        <h2 class="uss-sponsors-heading"><b {% include text-style.html styles=content.styles target="Sponsors heading" %}>{{ content.sponsorsHeading | escape }}</b></h2>
         <div class="uss-sponsors">
           {% for sponsor in content.sponsors %}
             {% assign scheme = sponsor.url | slice: 0, 8 %}
@@ -52,10 +52,10 @@ layout: null
                 <div>
                   <h2>
                     {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
-                    {{ sponsor.name | escape }}
+                    <span {% include text-style.html styles=sponsor.styles target="Name" %}>{{ sponsor.name | escape }}</span>
                     {% if scheme == "https://" %}</a>{% endif %}
                   </h2>
-                  <p><b>{{ description | escape | newline_to_br }}</b></p>
+                  <p><b {% include text-style.html styles=sponsor.styles target="Description" %}>{{ description | escape | newline_to_br }}</b></p>
                 </div>
               {% endif %}
               {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
@@ -65,7 +65,7 @@ layout: null
           {% endfor %}
         </div>
         {% for name in content.names %}
-          <h1>{{ name | escape }}</h1>
+          <h1 {% include text-style.html styles=name.styles target="Name" %}>{{ name.name | escape }}</h1>
         {% endfor %}
       </div>
     </section>

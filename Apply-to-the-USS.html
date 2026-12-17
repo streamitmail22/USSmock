@@ -23,17 +23,18 @@ layout: null
     <meta property="og:type" content="website">
   <meta data-intl-tel-input-cdn-path="intlTelInput/">    <link rel="stylesheet" href="navigation.css?v={{ site.github.build_revision }}">
     <script defer src="navigation.js?v={{ site.github.build_revision }}"></script>
+    <script defer src="faq-and-counts.js?v={{ site.github.build_revision }}"></script>
 </head>
   <body data-path-to-root="./" data-include-products="true" class="u-body u-clearfix u-image u-xl-mode" data-lang="en" style="background-position: 50% 50%; background-image: url(&quot;images/9fbf6175-32cf-47e9-9a4a-257b44e8e4281.JPG&quot;);">
     {% include navigation.html %}
     <section class="u-align-center u-clearfix u-container-align-center u-image u-section-1" id="sec-1fa0" style="background-image: url('{{ site.data.apply.cover | remove_first: "/" | escape }}')" data-image-width="2268" data-image-height="2835">
       <div class="u-clearfix u-sheet u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-sheet-1">
-        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-1"><b>{{ site.data.apply.status | escape }}</b></h1>
+        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-1"><b {% include text-style.html styles=site.data.apply.styles target="Application announcement" %}>{{ site.data.apply.status | escape | newline_to_br }}</b></h1>
         {% assign prefix = site.data.apply.url | slice: 0, 8 %}
         {% if prefix == "https://" %}
-          <a href="{{ site.data.apply.url | escape }}" class="u-btn u-button-style u-radius-50 u-white">Application form</a>
+          <a href="{{ site.data.apply.url | escape }}" class="u-btn u-button-style u-radius-50 u-white"><span {% include text-style.html styles=site.data.apply.styles target="Form button" %}>{{ site.data.apply.formLabel | escape }}</span></a>
         {% endif %}
-        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-2">Eligibility Details</h1>
+        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-2"><span {% include text-style.html styles=site.data.apply.styles target="Eligibility heading" %}>{{ site.data.apply.eligibility | escape }}</span></h1>
       </div>
     </section>
     <section class="u-clearfix u-palette-1-light-3 u-section-2" id="sec-192d">

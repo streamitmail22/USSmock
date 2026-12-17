@@ -157,7 +157,7 @@
   width: min(90%, 440px);
   border-radius: 35px;
 }
-#sec-fbcb .u-text-13 { margin: 0; padding: 12px; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+#sec-fbcb .u-text-13 { margin: 0; padding: 12px; font-size: clamp(1.6rem, 4vw, 3rem); }
 #sec-fbcb .u-list-1 { margin-top: clamp(-136px, -8vw, -24px); }
 #sec-fbcb .u-repeater-1 { min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #sec-fbcb .u-list-1 .u-container-layout { padding: 20px clamp(16px, 2vw, 30px); overflow-wrap: anywhere; }
@@ -188,8 +188,7 @@
   position: relative;
   width: 100%;
   padding: 50px 8px 14px;
-  background: linear-gradient(transparent, #0009 45%, #000b);
-  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(transparent, #0006 45%, #0009);
   overflow-wrap: anywhere;
 }
 .uss-person h4, .uss-person p {
@@ -198,10 +197,11 @@
   text-align: center;
   line-height: 1.25;
   font-weight: 700;
-  font-size: clamp(1.06rem, 1.65vw, 1.5rem);
+  font-size: clamp(1.06rem, 1.8vw, 1.5rem);
 }
+.uss-person h4 { text-shadow: -2px -2px 8px grey; text-transform: capitalize; }
 .uss-person h4 a { color: white; }
-.uss-person p { font-weight: 500; margin-top: 5px; font-size: clamp(.92rem, 1.28vw, 1.125rem); }
+.uss-person p { text-shadow: -2px 2px 40px grey; font-weight: 500; margin-top: 5px; font-size: clamp(.92rem, 1.4vw, 1.125rem); }
 .uss-person h4 + p { min-height: 2.5em; }
 .uss-group-photo { width: min(100%, 880px); border-radius: 30px; display: block; margin: 12px auto; }
 @media (max-width: 999px) {

@@ -82,15 +82,15 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
     </section>
     <section class="u-clearfix u-palette-1-base u-section-3" id="sec-61fa">
       <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">POV Gliding Videos</h2>
+        <h2 class="u-align-center u-text u-text-default u-text-1"><span {% include text-style.html styles=site.data.photos.styles target="Video heading" %}>{{ site.data.photos.videosHeading | escape }}</span></h2>
         <div class="uss-videos">
           <figure>
-            <iframe loading="lazy" title="POV: Running the wing" src="https://player.vimeo.com/video/1025482367?loop=0&amp;muted=1&amp;title=0&amp;autoplay=0" allowfullscreen></iframe>
-            <figcaption>POV: Running the wing</figcaption>
+            <iframe loading="lazy" title="{{ site.data.photos.wing | escape }}" src="https://player.vimeo.com/video/1025482367?loop=0&amp;muted=1&amp;title=0&amp;autoplay=0" allowfullscreen></iframe>
+            <figcaption><span {% include text-style.html styles=site.data.photos.styles target="Wing video caption" %}>{{ site.data.photos.wing | escape }}</span></figcaption>
           </figure>
           <figure>
-            <iframe loading="lazy" title="POV: Attaching the glider to the tow plane" src="https://player.vimeo.com/video/1025340592?loop=0&amp;muted=1&amp;title=0&amp;autoplay=0" allowfullscreen></iframe>
-            <figcaption>POV: Attaching the glider to the tow plane</figcaption>
+            <iframe loading="lazy" title="{{ site.data.photos.tow | escape }}" src="https://player.vimeo.com/video/1025340592?loop=0&amp;muted=1&amp;title=0&amp;autoplay=0" allowfullscreen></iframe>
+            <figcaption><span {% include text-style.html styles=site.data.photos.styles target="Tow video caption" %}>{{ site.data.photos.tow | escape }}</span></figcaption>
           </figure>
         </div>
       </div>

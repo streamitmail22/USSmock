@@ -35,27 +35,27 @@ layout: null
             <div class="u-layout-row">
               <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
                 <div class="u-container-layout u-container-layout-1">
-                  <h2 class="u-align-left u-text u-text-body-alt-color u-text-1">{{ content.heading | escape }}</h2>
+                  <h2 class="u-align-left u-text u-text-body-alt-color u-text-1"><span {% include text-style.html styles=content.styles target="Heading" %}>{{ content.heading | escape }}</span></h2>
                   <div class="u-expanded-width u-form u-form-1">
                     <form action="https://forms.nicepagesrv.com/v2/form/process" class="u-clearfix u-form-spacing-20 u-form-vertical u-inner-form" source="email" name="form" style="padding: 10px;">
                       <div class="u-form-group u-form-name u-label-none">
-                        <label for="name-3434" class="u-label">Name</label>
-                        <input type="text" placeholder="Enter your Name" id="name-3434" name="name" class="u-border-none u-grey-10 u-input u-input-rectangle" required="">
+                        <label for="name-3434" class="u-label">{{ content.nameLabel | escape }}</label>
+                        <input type="text" placeholder="{{ content.nameHint | escape }}" {% include text-style.html styles=content.styles target="Name field" %} id="name-3434" name="name" class="u-border-none u-grey-10 u-input u-input-rectangle" required="">
                       </div>
                       <div class="u-form-email u-form-group u-label-none">
-                        <label for="email-3434" class="u-label">Email</label>
-                        <input type="email" placeholder="Enter a valid email address" id="email-3434" name="email" class="u-border-none u-grey-10 u-input u-input-rectangle" required="">
+                        <label for="email-3434" class="u-label">{{ content.emailLabel | escape }}</label>
+                        <input type="email" placeholder="{{ content.emailHint | escape }}" {% include text-style.html styles=content.styles target="Email field" %} id="email-3434" name="email" class="u-border-none u-grey-10 u-input u-input-rectangle" required="">
                       </div>
                       <div class="u-form-group u-form-message u-label-none">
-                        <label for="message-3434" class="u-label">Message</label>
-                        <textarea placeholder="Enter your message" rows="4" cols="50" id="message-3434" name="message" class="u-border-none u-grey-10 u-input u-input-rectangle" required=""></textarea>
+                        <label for="message-3434" class="u-label">{{ content.messageLabel | escape }}</label>
+                        <textarea placeholder="{{ content.messageHint | escape }}" {% include text-style.html styles=content.styles target="Message field" %} rows="4" cols="50" id="message-3434" name="message" class="u-border-none u-grey-10 u-input u-input-rectangle" required=""></textarea>
                       </div>
                       <div class="u-align-left u-form-group u-form-submit u-label-none">
-                        <a href="#" class="u-border-none u-btn u-btn-submit u-button-style u-white u-btn-1">{{ content.submit | escape }}</a>
+                        <a href="#" class="u-border-none u-btn u-btn-submit u-button-style u-white u-btn-1"><span {% include text-style.html styles=content.styles target="Submit button" %}>{{ content.submit | escape }}</span></a>
                         <input type="submit" value="submit" class="u-form-control-hidden">
                       </div>
-                      <div class="u-form-send-message u-form-send-success"> {{ content.success | escape }} </div>
-                      <div class="u-form-send-error u-form-send-message"> {{ content.error | escape }} </div>
+                      <div class="u-form-send-message u-form-send-success"> <span {% include text-style.html styles=content.styles target="Confirmation" %}>{{ content.success | escape }}</span> </div>
+                      <div class="u-form-send-error u-form-send-message"> <span {% include text-style.html styles=content.styles target="Error" %}>{{ content.error | escape }}</span> </div>
                       <input type="hidden" value="" name="recaptchaResponse">
                       <input type="hidden" name="formServices" value="5b6ba22c-f76d-0bce-952c-0579545c3226">
                     </form>

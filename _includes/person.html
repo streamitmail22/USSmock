@@ -6,14 +6,14 @@
     {% assign protocol = person.profile | slice: 0, 8 %}
     <h4>
       {% if protocol == "https://" %}
-        <a href="{{ person.profile | escape }}">{{ person.name | escape }}</a>
+        <a href="{{ person.profile | escape }}"><span {% include text-style.html styles=person.styles target="Name" %}>{{ person.name | escape }}</span></a>
       {% else %}
-        {{ person.name | escape }}
+        <span {% include text-style.html styles=person.styles target="Name" %}>{{ person.name | escape }}</span>
       {% endif %}
     </h4>
-    {% if person.title %}<p>{{ person.title | escape | newline_to_br }}</p>{% endif %}
-    {% if person.year %}<p>{{ person.year | escape }} member</p>{% endif %}
-    {% if person.committees %}<p>{{ person.committees | escape | newline_to_br }}</p>{% endif %}
-    {% if person.badges %}<p>{{ person.badges | escape }}</p>{% endif %}
+    {% if person.title %}<p {% include text-style.html styles=person.styles target="Position" %}>{{ person.title | escape | newline_to_br }}</p>{% endif %}
+    {% if person.year %}<p {% include text-style.html styles=person.styles target="Year" %}>{{ person.year | escape }} {{ person.suffix | default: "member" | escape }}</p>{% endif %}
+    {% if person.committees %}<p {% include text-style.html styles=person.styles target="Committees" %}>{{ person.committees | escape | newline_to_br }}</p>{% endif %}
+    {% if person.badges %}<p {% include text-style.html styles=person.styles target="Badges" %}>{{ person.badges | escape }}</p>{% endif %}
   </figcaption>
 </figure>

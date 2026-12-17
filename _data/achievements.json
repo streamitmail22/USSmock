@@ -3,5 +3,11 @@
   "yfc": [],
   "silver": [],
   "bronze": [],
-  "badges": []
+  "badges": [],
+  "heading": "Achievements",
+  "yfcHeading": "Youth Flight Canada",
+  "silverHeading": "Silver Badge",
+  "bronzeHeading": "Bronze Badge",
+  "badgesHeading": "A, B & C Badges",
+  "teamLabel": "Meet our team"
 }

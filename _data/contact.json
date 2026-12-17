@@ -7,5 +7,11 @@
   "instagram": "https://www.instagram.com/unisoaringsociety/",
   "submit": "Submit",
   "success": "Thank you! Your message has been sent.",
-  "error": "Unable to send your message. Please fix errors then try again."
+  "error": "Unable to send your message. Please fix errors then try again.",
+  "nameHint": "Enter your Name",
+  "emailHint": "Enter a valid email address",
+  "messageHint": "Enter your message",
+  "nameLabel": "Name",
+  "emailLabel": "Email",
+  "messageLabel": "Message"
 }

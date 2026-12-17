@@ -1,11 +1,18 @@
 /* Let edited copy and sponsor rows size the page without overlapping links. */
 #sec-1fa0 { background-position: center; background-size: cover; }
-#sec-1fa0 .u-sheet { padding-block: clamp(36px, 7vw, 100px); }
-#sec-1fa0 h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 6rem); }
-#sec-1fa0 h3 { margin: 40px auto 12px; max-width: 990px; font-size: clamp(1.2rem, 2.5vw, 2.25rem); }
-#sec-1fa0 h1:last-child { margin-top: 64px; }
+#sec-1fa0 .u-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(480px, 70svh, 820px);
+  padding-block: clamp(40px, 6vw, 88px);
+  overflow-wrap: anywhere;
+}
+#sec-1fa0 h1 { margin: 0; }
+#sec-1fa0 h3 { margin: 40px auto 12px; max-width: 1040px; }
+#sec-b039 .uss-sponsors-heading { font-size: clamp(2.4rem, 5vw, 4.5rem); color: #111; margin: 0 0 48px; }
 #sec-1fa0 a { font: inherit; overflow-wrap: anywhere; }
-#sec-1fa0 .uss-donation { font: 700 clamp(1.5rem, 3vw, 2.25rem) var(--uss-heading-font); }
+#sec-1fa0 .uss-donation { font: 700 2.25rem var(--uss-heading-font); align-self: center; }
 #sec-b039 .u-sheet { padding-block: 45px; }
 .uss-sponsors, .uss-featured {
   display: grid;
@@ -20,6 +27,7 @@
 .uss-sponsor:not(.uss-featured):last-child:nth-child(even) { grid-column: 1 / -1; }
 #sec-b039 h1 { margin: 50px auto; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
+  #sec-1fa0 h3, #sec-1fa0 .uss-donation { font-size: clamp(1.25rem, 4vw, 2rem); }
   .uss-sponsors, .uss-featured { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   #sec-b039 h1 { font-size: 2rem; }
 }
