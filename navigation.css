@@ -36,7 +36,7 @@ body { margin: 0; }
   justify-content: space-between;
 }
 .uss-brand img { display: block; width: clamp(224px, 24vw, 334px); }
-.uss-nav { gap: clamp(14px, 1.65vw, 32px); font-size: clamp(.9rem, 1.14vw, 1rem); }
+.uss-nav { gap: clamp(14px, 1.25vw, 32px); font-size: clamp(.9rem, 1.14vw, 1rem); }
 .uss-header a {
   display: block;
   color: inherit;
@@ -117,15 +117,18 @@ body { margin: 0; }
   .interactive .uss-menu[aria-expanded=false] + .uss-nav { display: none; }
   .uss-nav > * + * { border-top: 1px solid var(--line); }
   .uss-group { display: block; position: relative; }
-  .uss-group > a { margin-right: 52px; }
+  .uss-group:has(.uss-team-menu) > a { margin-right: 52px; }
   .uss-team-menu { position: static; }
   .uss-header summary { position: absolute; right: 0; top: 0; width: 46px; height: 47px; }
   .uss-sub { position: static; box-shadow: none; background: var(--ice); padding: 0; margin-bottom: 10px; }
 }
 
 @media (min-width: 1121px) {
+  .uss-bar { column-gap: 20px; }
+  .uss-brand { min-width: 0; }
+  .uss-brand img { max-width: 100%; }
   /* Nicepage sets a separate font size on links inside the page body. */
-  .uss-header .uss-nav a { font-size: clamp(14px, 1.33vw, 16px); line-height: 1; white-space: nowrap; }
+  .uss-header .uss-nav a { font-size: clamp(14px, 1.25vw, 16px); line-height: 1; white-space: nowrap; }
 }
 @media (max-width: 1120px) {
   :root { scroll-padding-top: 74px; }

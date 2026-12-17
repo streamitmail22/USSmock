@@ -10,16 +10,16 @@
       <a href="Photos.html">Photos</a>
       <div class="uss-group">
         <a href="Our-Team.html">Our Team</a>
-        <details class="uss-team-menu">
-          <summary aria-label="Our Team submenu"></summary>
-          <div class="uss-sub">
-            {% if site.data.achievements.enabled %}
+        {% if site.data.achievements.enabled %}
+          <details class="uss-team-menu">
+            <summary aria-label="Our Team submenu"></summary>
+            <div class="uss-sub">
               <a href="Achievements.html">Achievements</a>
-            {% endif %}
-            <a href="Publications.html">Publications</a>
-          </div>
-        </details>
+            </div>
+          </details>
+        {% endif %}
       </div>
+      <a href="Publications.html">Publications</a>
       <a href="Become-a-Sponsor.html">Become a Sponsor</a>
       <a href="Contributor-Showcase.html">Contributor Showcase</a>
       <a href="Contact.html">Contact</a>
