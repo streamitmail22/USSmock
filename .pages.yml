@@ -71,8 +71,8 @@ content:
         type: object
         list:
           collapsible:
-            collapsed: true
-            summary: "{value} · {label}"
+            collapsed: false
+            summary: "Box {index}   {value} {label}"
         fields:
           - name: value
             label: Number
