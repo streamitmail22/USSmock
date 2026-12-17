@@ -1,0 +1,42 @@
+/* Shared type styles for the live Nicepage templates and CMS content. */
+:root {
+  --uss-body-font: "Open Sans", Arial, sans-serif;
+  --uss-heading-font: Roboto, Arial, sans-serif;
+  --uss-copy-size: 1.125rem;
+  --uss-question-size: 2.25rem;
+}
+
+body.u-body,
+.u-body :where(input, textarea, select, button, figcaption) {
+  font-family: var(--uss-body-font);
+}
+
+.u-body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--uss-heading-font);
+}
+
+/* Keep linked names and inline links at the size of the surrounding text. */
+.uss-person h4 a,
+.u-accordion-pane :is(p, li) a:not(.u-btn) {
+  font: inherit;
+}
+
+.u-body .u-accordion .u-accordion-link {
+  font-size: var(--uss-question-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.u-body .u-accordion-pane :is(p, li),
+.u-body .uss-videos figcaption {
+  font-size: var(--uss-copy-size);
+  line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+  :root { --uss-question-size: 1.18rem; }
+}
+
+@media (max-width: 575px) {
+  :root { --uss-copy-size: 1rem; }
+}

@@ -17,9 +17,7 @@
 
 .u-section-2 .u-accordion-link-1 {
   background-image: none;
-  font-size: 2.25rem;
   --radius: 30px;
-  font-weight: 400;
   padding: 25px 30px;
 }
 
@@ -39,6 +37,6 @@
 
 
 @media (max-width: 991px) {
-  #sec-192d .u-accordion-link { font-size: 1.18rem; padding: 18px; }
+  #sec-192d .u-accordion-link { padding: 18px; }
   #sec-192d .u-container-layout { padding: 12px; }
 }

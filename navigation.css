@@ -9,7 +9,7 @@
 body { margin: 0; }
 .uss-header {
   color: var(--ink);
-  font: 1rem/1.6 "Open Sans", Arial, sans-serif;
+  font: 1rem/1.6 var(--uss-body-font);
   text-align: left;
 }
 .uss-header * { box-sizing: border-box; }
@@ -125,7 +125,7 @@ body { margin: 0; }
 
 @media (min-width: 1121px) {
   /* Nicepage sets a separate font size on links inside the page body. */
-  .uss-header .uss-nav a { font-size: clamp(14px, 1.25vw, 16px); white-space: nowrap; }
+  .uss-header .uss-nav a { font-size: clamp(14px, 1.33vw, 16px); line-height: 1; white-space: nowrap; }
 }
 @media (max-width: 1120px) {
   :root { scroll-padding-top: 74px; }

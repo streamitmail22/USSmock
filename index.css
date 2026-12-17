@@ -6,21 +6,27 @@
   flex-direction: column;
   padding: 38px 0 48px;
 }
-#sec-2e39 .u-text { margin: 0; font-weight: 700; text-shadow: 0 2px 7px #0008; }
+#sec-2e39 .u-text { margin: 0; font-weight: 700; }
 #sec-2e39 .u-text-1 { font-size: clamp(2.15rem, 5vw, 3.75rem); text-align: right; }
 #sec-2e39 .u-text-2 { text-align: right; }
-#sec-2e39 .u-text-3 { max-width: 700px; margin-top: auto; padding-top: 65px; }
+#sec-2e39 .u-text-3 {
+  width: min(100%, 694px);
+  margin-top: auto;
+  padding-top: 65px;
+  font: 700 1.5rem/1.6 var(--uss-body-font);
+  text-align: left;
+}
 #sec-2e39 .uss-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
 #sec-2e39 .u-btn { margin: 0; padding: 16px 32px; font-weight: 700; letter-spacing: 1px; font-size: 1.15rem; text-transform: uppercase; }
 #sec-2e39 .uss-apply { border: 2px solid white; border-radius: 50px; }
 @media (max-width: 991px) {
   #sec-2e39 .u-sheet-1 { min-height: clamp(480px, 77svh, 660px); }
   #sec-2e39 .u-text { text-align: center; margin-inline: auto; }
-  #sec-2e39 .u-text-3 { font-size: 1.08rem; }
+  #sec-2e39 .u-text-3 { font-size: clamp(1.125rem, 3.5vw, 1.5rem); text-align: left; }
   #sec-2e39 .uss-actions { justify-content: center; gap: 9px; }
   #sec-2e39 .u-btn { font-size: .875rem; padding: 13px 15px; }
   #sec-0012 .u-text-1 { font-size: clamp(1.875rem, 5vw, 2.5rem); }
-  #sec-0012 .u-accordion-link { font-size: 1.18rem; padding: 18px; }
+  #sec-0012 .u-accordion-link { padding: 18px; }
   #sec-0012 .u-container-layout { padding: 12px; }
   #carousel_355c { min-height: 0; }
   #carousel_355c .u-gallery-1 { margin-block: 24px; }
@@ -172,8 +178,6 @@
 
 .u-section-3 .u-accordion-link-1 {
   background-image: none;
-  font-size: 2.25rem;
-  font-weight: 700;
   --radius: 35px;
   padding: 25px 30px;
 }
