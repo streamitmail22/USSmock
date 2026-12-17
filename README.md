@@ -21,7 +21,7 @@ This public repository hosts the USS preview. Save edits on `main` to update the
 
 In **Home and FAQs**, open **Home gallery**. Add a photo and image description per tile, drag items to reorder or remove a tile to hide it. An empty list hides the strip. The Photos page has its own lists.
 
-Use the [framing preview](https://streamitmail22.github.io/USSmock/Image-framing.html) to select a published image and screen size. Zoom and drag the photo, then enter those numbers in **Image framing** or **Cover framing** in Pages CMS. Take note of the values before switching images or screens, which reloads published settings. The preview shows the photo area only. Text and shading appear on the site.
+Use the [framing preview](https://streamitmail22.github.io/USSmock/Image-framing.html) to select a published image and screen size. Drag one of the four white bars to resize the crop box, then drag the centre to move it. The box matches the website frame. Choose **Preview crop** to see the result. Enter the fit and the three displayed values in **Image framing** or **Cover framing** in Pages CMS. Take note of the values before switching images or screens, which reloads published settings. The preview shows the photo area only. Text and shading appear on the site.
 
 - **Fill** crops to the frame. **Fit** shows the entire image at 100% zoom, possibly with empty space. Logos default to Fit and photos to Fill.
 - **Zoom** runs from 50 to 300 percent. Horizontal and vertical position run from 0 (left or top) to 100 (right or bottom). A position only changes the picture when there is room to move on that axis.

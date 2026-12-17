@@ -12,35 +12,65 @@
     h1 { font-size:clamp(27px,4vw,40px); letter-spacing:-.035em; margin:4px 0 }
     p { margin:0 0 20px }
     small { color:#426688; font-weight:650 }
-    .workspace { display:grid; grid-template-columns:minmax(280px,34%) minmax(0,1fr); gap:20px }
-    .controls, .preview { border-radius:16px; padding:20px; border:1px solid #d7e2ec; background:white }
-    .controls { display:grid; gap:14px; min-width:0 }
+    .workspace { display:grid; grid-template-columns:minmax(280px,32%) minmax(0,1fr); gap:16px 20px }
+    .controls, .values, .preview { border-radius:16px; padding:20px; border:1px solid #d7e2ec; background:white; min-width:0 }
+    .controls, .values { display:grid; gap:12px; align-content:start }
     label { display:block; font-weight:600; min-width:0 }
-    input,select,button,a { font:inherit; width:100%; accent-color:#1765a4 }
-    select,button,a { background:white; color:inherit; padding:9px; border:1px solid #abc2d7; border-radius:8px }
-    select,input { display:block; margin:4px 0 0 }
-    output { float:right; color:#1765a4; font-variant-numeric:tabular-nums }
+    select,button,a { font:inherit; color:inherit; background:white; padding:9px; border:1px solid #abc2d7; border-radius:8px }
+    select { display:block; width:100%; margin-top:4px }
+    .pair { display:grid; grid-template-columns:3fr 2fr; gap:10px }
+    .values { grid-column:1; font-size:.94rem }
+    .numbers { display:flex; justify-content:space-between; text-align:center; gap:6px; color:#426688; font-size:.84rem }
+    output { display:block; color:#165e97; font-weight:700; font-size:1.4rem; font-variant-numeric:tabular-nums }
     button,a { text-align:center; font-weight:600; cursor:pointer }
     a { display:block; text-decoration:none; background:#165e97; color:white; border-color:transparent }
-    button:hover,a:hover { box-shadow:0 0 0 2px #80b9e4 }
-    .preview { background:#112b41; color:white; min-height:340px; display:grid; grid-template-rows:1fr auto; gap:12px; place-items:center }
-    #crop { overflow:hidden; background:#314d66; outline:1px solid #ffffff75; cursor:grab; touch-action:none; user-select:none }
-    #crop:active { cursor:grabbing }
-    #photo { width:100%; height:100%; display:block; pointer-events:none }
-    #status { text-align:center; font-size:.94rem; color:#daebfa }
+    button:not(.edge):enabled:hover,a:hover { box-shadow:0 0 0 2px #80b9e4 }
+    .preview { grid-column:2; grid-row:1 / 3; background:#112b41; color:white; display:flex; flex-direction:column; gap:12px }
+    #canvas { position:relative; flex:1; min-height:clamp(340px,52vh,620px); overflow:hidden; border-radius:8px }
+    #photo, #crop { position:absolute; user-select:none; -webkit-user-select:none }
+    #photo { pointer-events:none }
+    #crop {
+      outline:2px solid white; box-shadow:0 0 0 100vmax rgb(3 15 28 / 65%), inset 0 0 0 1px #0006;
+      cursor:move; touch-action:none;
+      background:linear-gradient(90deg,transparent calc(100% - 1px),#fff7 0) 0 0 / calc(100% / 3) 100%,
+                 linear-gradient(transparent calc(100% - 1px),#fff7 0) 0 0 / 100% calc(100% / 3);
+    }
+    #crop:focus-visible { outline:3px solid #8bdcff }
+    .edge { position:absolute; background:none; border:0; padding:0; display:grid; place-items:center; touch-action:none }
+    .edge::after { content:""; background:white; border-radius:8px; box-shadow:0 1px 5px #000b }
+    .edge:is(:hover,:focus-visible,:active)::after { background:#8bdcff }
+    .edge:focus-visible { outline:2px solid #8bdcff }
+    [data-edge=left], [data-edge=right] { width:40px; height:75%; top:12.5%; cursor:ew-resize }
+    [data-edge=top], [data-edge=bottom] { height:40px; width:75%; left:12.5%; cursor:ns-resize }
+    [data-edge=left] { left:-20px }
+    [data-edge=right] { right:-20px }
+    [data-edge=top] { top:-20px }
+    [data-edge=bottom] { bottom:-20px }
+    [data-edge=left]::after, [data-edge=right]::after { width:7px; height:min(100%,52px) }
+    [data-edge=top]::after, [data-edge=bottom]::after { height:7px; width:min(100%,52px) }
+    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; color:#18334d }
+    .actions button { font-size:.9rem; padding:8px 12px }
+    #status { text-align:center; font-size:.9rem; color:#daebfa }
     iframe { position:fixed; left:-20000px; top:0; border:0; visibility:hidden }
     @media(max-width:740px) {
+      main { padding:14px }
       .workspace { grid-template-columns:100%; gap:10px }
-      .preview { grid-row:1; min-height:160px; padding:12px; position:sticky; top:0; z-index:1 }
+      .controls, .values, .preview { grid-column:1; grid-row:auto; padding:14px; gap:8px }
+      .controls { grid-template-columns:1fr 1fr }
+      .pair { display:contents }
+      .preview { padding:8px }
+      #canvas { min-height:clamp(245px,42svh,430px) }
+      .actions { gap:8px; padding-bottom:4px }
+      .actions button { padding:8px }
     }
   </style>
-  <script src="image-framing.js" defer></script>
+  <script src="image-framing.js?v=edges1" defer></script>
 </head>
 <body>
   <main>
     <small>University Soaring Society &nbsp; / &nbsp; Pages CMS</small>
     <h1>Image framing</h1>
-    <p>Choose a published photo, zoom in and drag to position it. This preview is temporary. Enter the values in the photo’s framing fields in Pages CMS and save there.</p>
+    <p>Drag any white bar to crop the photo. Drag inside the box to move it. The box keeps the same shape as the frame on the website.</p>
     <div class="workspace">
       <div class="controls">
         <label>Page<select id="page">
@@ -56,17 +86,36 @@
           <option value="shared" data-path="index">Navigation and footer</option>
         </select></label>
         <label>Image<select id="choice"></select></label>
-        <label>Screen<select id="screenSize"><option value="1280">Desktop · 1280 px</option><option value="390">Phone · 390 px</option></select></label>
-        <label>Fit inside frame<select id="fit"><option value="cover">Fill</option><option value="contain">Fit</option></select></label>
-        <label><output for="zoom"></output>Zoom<input type="range" id="zoom" min="50" max="300"></label>
-        <label><output for="x"></output>Horizontal<input type="range" id="x" min="0" max="100"></label>
-        <label><output for="y"></output>Vertical<input type="range" id="y" min="0" max="100"></label>
-        <button id="reset" type="button">Restore published settings</button>
-        <a id="cms" target="_blank" rel="noopener">Open in Pages CMS ↗</a>
+        <div class="pair">
+          <label>Screen<select id="screenSize"><option value="1280">Desktop · 1280 px</option><option value="390">Phone · 390 px</option></select></label>
+          <label>Fit<select id="fit"><option value="cover">Fill</option><option value="contain">Fit</option></select></label>
+        </div>
       </div>
       <div class="preview">
-        <div id="crop" hidden><img draggable="false" id="photo" alt=""></div>
+        <div id="canvas">
+          <img draggable="false" id="photo" alt="" hidden>
+          <div id="crop" role="group" aria-label="Move crop with arrow keys" tabindex="0" hidden>
+            <button class="edge" data-edge="left" aria-label="Left crop edge. Use left and right arrows"></button>
+            <button class="edge" data-edge="right" aria-label="Right crop edge. Use left and right arrows"></button>
+            <button class="edge" data-edge="top" aria-label="Top crop edge. Use up and down arrows"></button>
+            <button class="edge" data-edge="bottom" aria-label="Bottom crop edge. Use up and down arrows"></button>
+          </div>
+        </div>
         <div id="status" role="status"></div>
+        <div class="actions">
+          <button id="reset" type="button" disabled>Reset crop</button>
+          <button id="toggle" type="button" disabled>Preview crop</button>
+        </div>
+      </div>
+      <div class="values">
+        <strong id="fields">Desktop settings</strong>
+        <div class="numbers">
+          <div>Zoom<output id="zoom"></output></div>
+          <div>Horizontal<output id="x"></output></div>
+          <div>Vertical<output id="y"></output></div>
+        </div>
+        <div>Enter these values and the selected fit in Pages CMS. Save there before switching photos or screens.</div>
+        <a id="cms" target="_blank" rel="noopener">Open in Pages CMS &#8599;</a>
       </div>
     </div>
   </main>
