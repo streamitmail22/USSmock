@@ -1,12 +1,12 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const { read, encode, visible, clamp, sizeFrame } = photoFraming;
+  const { read, encode, visible, clamp, render } = photoFraming;
   const page = $('page'), choice = $('choice'), screen = $('screenSize'), measure = $('measure');
   const canvas = $('canvas'), crop = $('crop'), photo = $('photo'), subject = $('subject');
   const result = $('result'), sample = $('sample'), zoom = $('zoom');
   let images = [], mobile, frame, ready = false, drag, width, height;
   const edges = ['left','top','right','bottom'];
-  let exact = false;
+  let exact = false, locate = true;
   const drafts = new WeakMap();
   const current = () => images[choice.selectedIndex];
   const draft = () => drafts.get(current());
@@ -23,7 +23,11 @@
     mobile = size[0] <= 575;
     $('mode').textContent = mobile ? 'Phone' : 'Desktop';
     $('fields').textContent = mobile ? 'Phone values' : 'Desktop values';
-    if (ready) draw();
+    if (ready) {
+      locate = true;
+      renderOtherPhotos();
+      draw();
+    }
   }
 
   function hide(message) {
@@ -33,6 +37,9 @@
     $('status').textContent = message;
     crop.hidden = photo.hidden = subject.hidden = $('window').hidden = $('inherit').hidden = true;
     $('reset').disabled = $('tools').disabled = $('copy').disabled = true;
+    $('vertical').disabled = $('scrollPage').disabled = true;
+    $('positionValue').value = '';
+    $('viewport').style.visibility = 'hidden';
     for (const id of [...edges,'code','x','y','scale','zoomValue','hint','size','explanation']) $(id).textContent = '';
   }
 
@@ -41,12 +48,27 @@
     images = [];
     choice.replaceChildren();
     $('cms').href = 'https://app.pagescms.org/github/streamitmail22/USSmock/main/file/' + page.value;
-    measure.src = page.selectedOptions[0].dataset.path + '.html?framing=5';
+    measure.src = page.selectedOptions[0].dataset.path + '.html?preview='+Date.now();
   }
 
   // Use a script-free copy of the page to measure real frame sizes, including responsive layout.
   measure.onload = () => {
-    const all = measure.contentDocument.querySelectorAll('img[data-frame]');
+    const doc = measure.contentDocument;
+    const all = doc.querySelectorAll('img[data-frame]');
+    doc.querySelector('.uss-header')?.classList.add('interactive');
+    doc.documentElement.style.scrollBehavior = 'auto';
+    const still = doc.createElement('style');
+    still.textContent = '* { animation:none !important; transition:none !important; overflow-anchor:none }';
+    doc.head.append(still);
+    for (const img of all) {
+      img.addEventListener('load', () => {
+        if (img === current()) show();
+        else {
+          const s = drafts.get(img) || read(img);
+          render(img,(mobile && s.phone) || s.desktop);
+        }
+      });
+    }
     images = Array.from(all).filter(img =>
       img.dataset.frame !== 'Thumbnail' && (img.dataset.frame === 'Navigation logo') === (page.value === 'shared'));
     for (const [i, img] of images.entries()) {
@@ -61,7 +83,15 @@
     if (!img) return;
     hide('Loading photo...');
     if (!drafts.has(img)) drafts.set(img, read(img));
+    locate = true;
     img.loading = 'eager';
+    const slide = img.closest('.u-carousel-item');
+    if (slide) {
+      slide.parentElement.querySelectorAll('.u-carousel-item').forEach(el => el.classList.toggle('u-active', el === slide));
+      slide.closest('.u-carousel').querySelectorAll('.u-carousel-thumbnail').forEach((el,i) =>
+        el.classList.toggle('u-active', i === choice.selectedIndex));
+    }
+    renderOtherPhotos();
     photo.alt = img.alt || img.dataset.frame;
     sample.src = photo.src = img.src;
     if (photo.complete && photo.naturalWidth) show();
@@ -69,11 +99,11 @@
 
   function show() {
     const img = current();
-    if (!img || photo.src !== img.src || ready) return;
+    if (!img || photo.src !== img.src || !photo.complete || !photo.naturalWidth || !img.naturalWidth || ready) return;
     frame = img.clientHeight ? img : images.find(el => el.dataset.frame === img.dataset.frame && el.clientHeight) || img;
     frameObserver.observe(frame);
     $('status').textContent = '';
-    photo.hidden = crop.hidden = subject.hidden = $('window').hidden = false;
+    photo.hidden = crop.hidden = subject.hidden = false;
     $('reset').disabled = $('tools').disabled = $('copy').disabled = false;
     ready = true;
     draw();
@@ -83,24 +113,70 @@
     Object.assign(el.style, { left:pixels(left), top:pixels(top), width:pixels(w), height:pixels(h) });
   }
 
+  function pagePreview() {
+    const doc = measure.contentDocument;
+    const W = Number(measure.width), H = Number(measure.height);
+    const scale = Math.min(result.clientWidth/W, result.clientHeight/H);
+    const view = $('viewport');
+    place(view,(result.clientWidth-W*scale)/2,(result.clientHeight-H*scale)/2,W*scale,H*scale);
+    measure.style.transform = 'scale('+scale+')';
+
+    // Scroll the preview document only. Use the unscaled wrapper as the anchor.
+    const header = doc.querySelector('.uss-header');
+    const anchor = frame.parentElement;
+    const strip = frame.closest('.u-layout-horizontal .u-gallery-inner');
+    if (strip) {
+      strip.scrollLeft += anchor.getBoundingClientRect().left - strip.getBoundingClientRect().left
+        + (anchor.clientWidth-strip.clientWidth)/2;
+    }
+    if (locate) {
+      const bounds = anchor.getBoundingClientRect();
+      const offset = (header?.offsetHeight || 0);
+      const top = bounds.top + doc.scrollingElement.scrollTop;
+      doc.scrollingElement.scrollTop = frame.closest('.uss-header') || top <= offset+1
+        ? 0 : top-offset-Math.max(0,(H-offset-bounds.height)/2);
+      locate = false;
+    }
+    const scroll = $('scrollPage');
+    scroll.max = Math.max(0, doc.scrollingElement.scrollHeight-doc.documentElement.clientHeight);
+    scroll.value = doc.scrollingElement.scrollTop;
+    scroll.disabled = Number(scroll.max) === 0;
+    $('size').textContent = 'Browser '+W+' x '+H+' px   /   Photo '+frame.clientWidth+' x '+frame.clientHeight+' px';
+    $('explanation').textContent = 'Scroll page changes only the preview. Use Vertical position to move the photo.';
+  }
+
   function preview(s, ratio) {
-    sizeFrame(frame,ratio,s);
+    render(frame,s);
     const selected = { left:s.left, top:s.top, w:100-s.left-s.right, h:100-s.top-s.bottom };
-    const cropAspect = ratio*selected.w/selected.h;
-    const frameAspect = frame.clientWidth/frame.clientHeight || ratio;
-    const aspect = exact ? cropAspect : frameAspect;
-    const box = exact ? selected : visible(ratio,frameAspect,s);
-    const h = Math.min(result.clientHeight, result.clientWidth/aspect), w = h*aspect;
-    $('window').style.width = pixels(w);
-    $('window').style.height = pixels(h);
-    place(sample, -box.left*w/box.w, -box.top*h/box.h, 100*w/box.w, 100*h/box.h);
-    $('size').textContent = exact
-      ? 'Crop '+Math.round(photo.naturalWidth*selected.w/100)+' x '+Math.round(photo.naturalHeight*selected.h/100)+' px'
-      : 'Screen '+measure.width+' x '+measure.height+'   /   Frame '+frame.clientWidth+' x '+frame.clientHeight;
-    const fills = Math.abs(cropAspect/frameAspect-1) > .002;
-    $('explanation').textContent = exact ? 'Your four edges, before Fill and zoom.'
-      : fills ? 'Fill trims more to fit this frame. Choose Exact crop to see all four edges.'
-      : s.zoom > 100 ? 'Zoom shows part of the crop around your subject.' : 'The website shows the entire crop.';
+    const area = visible(ratio,frame.clientWidth/frame.clientHeight || ratio,s);
+    const travel = s.top+s.bottom;
+    // Prefer translating the whole crop. With no vertical trim, pan within Fill or zoom.
+    const pan = !travel && !exact && area.h < 99.9;
+    const slider = $('vertical');
+    slider.disabled = !travel && !pan;
+    slider.value = travel ? 100*s.top/travel : pan ? 100*area.top/(100-area.h) : 0;
+    $('positionValue').value = slider.disabled
+      ? 'Trim top or bottom first' : (travel ? 'Crop' : 'Pan')+' '+Math.round(slider.value)+'%';
+
+    $('viewport').style.visibility = exact ? 'hidden' : 'visible';
+    $('window').hidden = !exact;
+    $('scrollPage').hidden = $('scrollPage').previousElementSibling.hidden = exact;
+    if (!exact) return pagePreview();
+
+    const aspect = ratio*selected.w/selected.h;
+    const h = Math.min(result.clientHeight,result.clientWidth/aspect), w = h*aspect;
+    place($('window'),(result.clientWidth-w)/2,(result.clientHeight-h)/2,w,h);
+    place(sample,-selected.left*w/selected.w,-selected.top*h/selected.h,100*w/selected.w,100*h/selected.h);
+    $('size').textContent = 'Crop '+Math.round(photo.naturalWidth*selected.w/100)+' x '+Math.round(photo.naturalHeight*selected.h/100)+' px';
+    $('explanation').textContent = 'The selected area of the original image, before Fill, zoom and page text.';
+  }
+
+  function renderOtherPhotos() {
+    for (const img of images) {
+      if (img === current()) continue;
+      const settings = drafts.get(img) || read(img);
+      render(img,(mobile && settings.phone) || settings.desktop);
+    }
   }
 
   function draw() {
@@ -156,8 +232,12 @@
       s.y += dy;
     } else if (target === 'box') {
       const x = clamp(dx,-s.left,s.right), y = clamp(dy,-s.top,s.bottom);
-      s.left = round(s.left+x); s.right = round(s.right-x);
-      s.top = round(s.top+y); s.bottom = round(s.bottom-y);
+      s.left = round(start.left+x);
+      s.right = round(start.left+start.right-s.left);
+      s.top = round(start.top+y);
+      s.bottom = round(start.top+start.bottom-s.top);
+      s.x += Math.round(s.left)-Math.round(start.left);
+      s.y += Math.round(s.top)-Math.round(start.top);
     } else {
       const opposite = {left:'right',right:'left',top:'bottom',bottom:'top'}[target];
       const delta = {left:dx,right:-dx,top:dy,bottom:-dy}[target];
@@ -169,6 +249,29 @@
   function target(el) {
     return el.dataset.edge || (el === subject ? 'subject' : 'box');
   }
+  $('vertical').oninput = e => {
+    const s = active(), fraction = Number(e.target.value)/100;
+    if (s.top+s.bottom) {
+      const top = round(fraction*(s.top+s.bottom));
+      move(s,'box',0,top-s.top);
+    } else {
+      const area = visible(photo.naturalWidth/photo.naturalHeight,frame.clientWidth/frame.clientHeight,s);
+      update({...s, y:area.h/2+fraction*(100-area.h)});
+    }
+  };
+  $('scrollPage').oninput = e => {
+    measure.contentDocument.scrollingElement.scrollTop = Number(e.target.value);
+  };
+  const panel = result.closest('section');
+  function enlarge(on) {
+    panel.classList.toggle('expanded',on);
+    $('expand').textContent = on ? 'Close' : 'Enlarge';
+    $('expand').setAttribute('aria-expanded',String(on));
+  }
+  $('expand').onclick = () => enlarge(!panel.classList.contains('expanded'));
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape') enlarge(false);
+  });
   function setView(showCrop) {
     exact = showCrop;
     $('cropView').setAttribute('aria-pressed', String(exact));

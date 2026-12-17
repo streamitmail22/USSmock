@@ -53,11 +53,16 @@ const photoFraming = (() => {
   }
 
   function apply(img) {
-    if (!img.naturalWidth || !img.clientHeight || !img.clientWidth) return;
     const settings = read(img);
-    const s = (phone.matches && settings.phone) || settings.desktop;
+    render(img, (phone.matches && settings.phone) || settings.desktop);
+  }
+
+  // Use the same layout and transform for the published site and unsaved previews.
+  function render(img,s) {
+    if (!img.naturalWidth || !img.clientWidth) return;
     const ratio = img.naturalWidth/img.naturalHeight;
     sizeFrame(img,ratio,s);
+    if (!img.clientHeight) return;
     const area = visible(ratio,img.clientWidth/img.clientHeight,s);
     // CSS cover crops first. Scaling around the same point preserves the requested offset.
     const position = (start, size) => (size >= 99.99999 ? 50 : clamp(100*start/(100-size),0,100)) + '%';
@@ -73,5 +78,5 @@ const photoFraming = (() => {
     apply(img);
   });
   phone.addEventListener('change', () => images.forEach(apply));
-  return { read, encode, visible, clamp, sizeFrame };
+  return { read, encode, visible, clamp, render };
 })();

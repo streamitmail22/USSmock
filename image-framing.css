@@ -10,7 +10,7 @@ small { color:var(--accent); font-weight:650; letter-spacing:.06em; text-transfo
 p { font-size:14px; color:var(--muted); margin:6px 0 14px }
 .sources,.workspace,aside,.custom,fieldset { display:grid; gap:16px; min-width:0 }
 .sources { grid-template-columns:1fr 2fr; margin:18px 0 }
-.workspace { grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr) }
+.workspace { grid-template-columns:minmax(0,1.35fr) minmax(355px,1fr) }
 section { background:#141e2c; border:1px solid var(--line); border-radius:16px; min-width:0; padding:18px }
 label,.values,.screen,#size { font-size:14px; color:var(--muted); min-width:0 }
 label { display:block; font-weight:550 }
@@ -20,7 +20,7 @@ button,a { text-decoration:none; font-size:14px; font-weight:600; cursor:pointer
 a { background:var(--accent); color:#072036; border:0 }
 button:not(.edge):hover,a:hover { filter:brightness(1.2) }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
-.editor { display:flex; flex-direction:column }
+.editor { display:flex; flex-direction:column; align-self:start; width:100% }
 #canvas,#result { position:relative; border-radius:10px; background:#080d14; overflow:hidden; display:grid; place-items:center }
 aside { align-content:start }
 .trims { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 12px }
@@ -32,7 +32,7 @@ aside { align-content:start }
 .views [aria-pressed=true] { background:#18394e; color:var(--accent); border-color:var(--accent) }
 .legend, #explanation { color:var(--muted); font-size:12px }
 #explanation { min-height:2.9em; margin-top:4px; text-align:center }
-#canvas { flex:1; min-height:clamp(330px,48vh,650px) }
+#canvas { min-height:clamp(280px,44vh,650px) }
 #photo,#crop,#subject,#sample { position:absolute; user-select:none; -webkit-user-select:none }
 #photo,#sample { pointer-events:none }
 #status { text-align:center; color:var(--muted) }
@@ -65,7 +65,7 @@ input[type=range] { padding:0; accent-color:var(--accent); height:40px; cursor:p
 .screen { display:flex; align-items:center; gap:10px; margin:12px 0 }
 .screen select { margin:0 }
 .custom { grid-template-columns:1fr 1fr; margin-bottom:12px }
-#result { height:clamp(166px,25vh,300px) }
+#result { height:clamp(244px,34vh,390px) }
 #window { position:relative; overflow:hidden }
 #size { text-align:center; margin-top:8px; font-size:12px }
 .values h2 { color:white }
@@ -75,7 +75,20 @@ input[type=range] { padding:0; accent-color:var(--accent); height:40px; cursor:p
 #copy { background:var(--accent); color:#072036; border:0 }
 .values output { display:block; color:var(--accent); font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; user-select:all }
 .values p { margin:12px 0 0 }
-iframe { position:fixed; left:-20000px; top:0; border:0; visibility:hidden }
+#viewport { position:absolute; overflow:hidden; pointer-events:none; background:white }
+#measure { position:absolute; inset:0 auto auto 0; border:none; transform-origin:top left; pointer-events:none }
+#previewControls,.position div { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px }
+#previewControls label { white-space:nowrap; flex-shrink:0 }
+#previewControls input,.position input { margin:0; min-width:0; height:32px }
+#previewControls { margin-top:8px }
+#positionValue { color:var(--accent); float:right; font-variant-numeric:tabular-nums }
+.position { margin-top:12px }
+.position + fieldset { margin-top:6px }
+body:has(.expanded) { overflow:hidden }
+.expanded { position:fixed; z-index:10; inset:2vh 2vw; display:flex; flex-direction:column; box-shadow:0 0 0 100vmax #020609dc; overflow:auto }
+.expanded #result { flex:1; min-height:180px }
+.expanded #explanation { min-height:0 }
+#window { position:absolute }
 [hidden] { display:none !important }
 @media(max-width:820px) {
   main { padding:14px }
@@ -89,5 +102,6 @@ iframe { position:fixed; left:-20000px; top:0; border:0; visibility:hidden }
   .sources { grid-template-columns:1fr 1fr; margin:12px 0 }
   header small { display:none }
   a,button { font-size:13px; padding:7px }
-  #result { height:170px }
+  #result { height:245px }
+  #positionValue { font-size:12px }
 }
