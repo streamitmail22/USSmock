@@ -124,7 +124,8 @@ body { margin: 0; }
 }
 
 @media (min-width: 1121px) {
-  .uss-nav a { white-space: nowrap; }
+  /* Nicepage sets a separate font size on links inside the page body. */
+  .uss-header .uss-nav a { font-size: clamp(14px, 1.25vw, 16px); white-space: nowrap; }
 }
 @media (max-width: 1120px) {
   :root { scroll-padding-top: 74px; }
