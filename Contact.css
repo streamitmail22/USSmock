@@ -1,5 +1,4 @@
  .u-section-1 {
-  background-image: url("images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.JPG");
   background-position: 50% 100%;
 }
 
@@ -71,7 +70,6 @@
   --animation-custom_in-opacity: 0;
   --animation-custom_in-rotate: 0deg;
   --animation-custom_in-scale: 1;
-  background-image: url("images/Screenshot2024-08-17at12.52.07PM.jpeg");
   --radius: 42px;
   background-position: 50% 50%;
 }
@@ -196,4 +194,10 @@
   .u-section-1 .u-image-1 {
     min-height: 414px;
   }
+}
+
+/* Use Nicepage's original keyframes as soon as the contact panels render. */
+@media (prefers-reduced-motion: no-preference) {
+  #carousel_236c .u-layout-cell-1 { animation: customAnimationIn 1750ms ease-out backwards; }
+  #carousel_236c .u-image-1 { animation: customAnimationIn 1500ms ease-out backwards; }
 }

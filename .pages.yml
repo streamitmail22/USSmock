@@ -148,3 +148,96 @@ content:
           - { name: name, label: Full name, type: string, required: true }
           - { name: photo, label: Portrait, type: image, required: true }
           - { name: badges, label: Badges earned, type: string, required: true }
+
+  - name: sponsors
+    label: Become a Sponsor
+    type: file
+    path: _data/sponsors.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: intro, label: Donation introduction, type: text }
+      - { name: donationLabel, label: Donation link text, type: string, required: true }
+      - { name: donationUrl, label: Donation link (https), type: string }
+      - { name: inquiry, label: Text before the email address, type: text, description: Edit the shared email address under Contact. }
+      - { name: closing, label: Text after the email address, type: text }
+      - { name: sponsorsHeading, label: Sponsors heading, type: string, required: true }
+      - name: sponsors
+        label: Sponsor logos
+        description: Drag to reorder. Leave the website blank to show a logo without a link.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Sponsor name, type: string, required: true }
+          - { name: logo, label: Logo, type: image, required: true }
+          - { name: url, label: Website (https), type: string, description: Enter a full URL starting with https:// or leave blank. }
+          - { name: description, label: Featured sponsor description, type: text, description: Add text to give this sponsor a full row with its name and description. }
+      - { name: names, label: Names without logos or links, type: string, list: true }
+
+  - name: contributors
+    label: Contributor Showcase
+    type: file
+    path: _data/contributors.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: subheading, label: Supporters heading, type: string, required: true }
+      - { name: intro, label: Introduction, type: text }
+      - { name: photo, label: Supporters photo, type: image, required: true }
+      - name: people
+        label: Contributor cards
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: photo, label: Portrait, type: image, required: true }
+          - { name: title, label: Roles (one per line), type: text }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: _data/publications.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: text, required: true }
+      - { name: cover, label: Cover photo, type: image, required: true }
+      - { name: label, label: List heading, type: string, required: true }
+      - name: items
+        label: Publications
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: url, label: Publication link (https), type: string, required: true }
+
+  - name: contact
+    label: Contact
+    type: file
+    path: _data/contact.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: cover, label: Background photo, type: image, required: true }
+      - { name: photo, label: Side photo, type: image, required: true }
+      - name: email
+        label: Public email address
+        type: string
+        required: true
+        description: Used in the footer and on Contact and Become a Sponsor. The form recipient is configured separately in Nicepage.
+      - { name: linkedin, label: LinkedIn link (https), type: string, required: true }
+      - { name: instagram, label: Instagram link (https), type: string, required: true }
+      - { name: submit, label: Submit button, type: string, required: true }
+      - { name: success, label: Confirmation message, type: text, required: true }
+      - { name: error, label: Error message, type: text, required: true }

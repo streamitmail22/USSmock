@@ -12,6 +12,11 @@ This public repository hosts the USS preview. Save edits on `main` to update the
 - **[Photos](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/photos)** — Reorder or replace slideshow and gallery photos independently. Keep at least one slideshow image. Use the media library to upload photos approved for public use. Removing a file from the library may break other pages.
 - **[Achievements](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/achievements)** — Add YFC group photos with names in photo order, Silver and Bronze recipients, and each member’s A/B/C badges. Enable the menu link when ready. Hidden content remains visible in GitHub.
 
+- **[Become a Sponsor](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/sponsors)** — Each logo has an optional website. Use a complete HTTPS address to make it clickable. Add a description for a featured row. Use the separate names list for text-only supporters. The donation link is independent.
+- **[Contributor Showcase](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/contributors)** — Update the introduction, photographs and contributor cards. Put each role on its own line.
+- **[Publications](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/publications)** — Add, reorder and edit publication titles, summaries and HTTPS links.
+- **[Contact](https://app.pagescms.org/github/streamitmail22/USSmock/main/file/contact)** — Update the pictures, form messages and shared email and social links. The public address also appears on the sponsor page. The form still delivers through the existing Nicepage service.
+
 ## Website files
 
 GitHub Pages builds the Jekyll templates from the root of `main`. The fields in `.pages.yml` correspond to the JSON files in `_data`. Shared templates live in `_includes`. For a local build with Jekyll installed, run `jekyll serve` from the repository root. Opening the HTML source directly will show Liquid template tags.

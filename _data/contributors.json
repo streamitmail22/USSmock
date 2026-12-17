@@ -1,0 +1,49 @@
+{
+  "heading": "Contributor Showcase",
+  "cover": "/images/Screenshot2025-01-22at2.25.53PM.png",
+  "subheading": "Our Supporters",
+  "intro": "Behind each of our student pilots, are a team of dedicated and passionate aviators at Toronto Soaring Club. \n\nThese individuals support various aspects of our training including simulator training, ground school, on the field support, glider towing and more! \n\n Thank you to all of the University Soaring Society’s supporters!",
+  "photo": "/images/452520267_895420809284645_7092068345330724002_n.jpg",
+  "people": [
+    {
+      "name": "Charles Peterson",
+      "photo": "/images/image1.png",
+      "title": "- Youth Flight Canada\n- Flying Instructor\n- Simulator Instructor"
+    },
+    {
+      "name": "Mike Morgulis",
+      "photo": "/images/IMG_1787-MikeMorgulis.jpeg",
+      "title": "- Transport Canada Authorized Person\n- Flying Instructor"
+    },
+    {
+      "name": "Donald Malott",
+      "photo": "/images/Screenshot2025-02-13at2.37.55PM.png",
+      "title": "- Tow Pilot"
+    },
+    {
+      "name": "David Donaldson",
+      "photo": "/images/Screenshot2025-02-13at2.39.27PM.png",
+      "title": "- Flying Instructor\n- Ground School Instructor"
+    },
+    {
+      "name": "Roger Harrop",
+      "photo": "/images/Screenshot2025-02-13at2.40.45PM.png",
+      "title": "- Flying Instructor\n-Tow pilot"
+    },
+    {
+      "name": "Richard Sawyer",
+      "photo": "/images/Screenshot2025-02-13at3.10.03PM.png",
+      "title": "- Flying Instructor"
+    },
+    {
+      "name": "Bill Cole",
+      "photo": "/images/Screenshot2025-02-13at3.10.46PM.png",
+      "title": "- Flying Instructor\n- Simulator Instructor"
+    },
+    {
+      "name": "Goetz Bramesfeld",
+      "photo": "/images/Screenshot2025-02-13at3.11.41PM.png",
+      "title": "- TMU Faculty advisor"
+    }
+  ]
+}

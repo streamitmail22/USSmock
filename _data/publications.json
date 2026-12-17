@@ -1,0 +1,32 @@
+{
+  "heading": "Learn more about the University Soaring Society by taking a look at our publications!",
+  "cover": "/images/DJI_20250630011857_0030_D1.JPG",
+  "label": "Publications",
+  "items": [
+    {
+      "title": "Free Flight Article",
+      "description": "See pages 7 and 8 to learn more about how we achieved an OSTIV Award in Uvalde Texas through our simulator training program!",
+      "url": "https://www.sac.ca/index.php/en/free-flight-magazine-2/2020s/2025-free-flight-vol-libre"
+    },
+    {
+      "title": "Toronto Life Memoir Feature",
+      "description": "Learn more about what it is like to fly with no engine!",
+      "url": "https://torontolife.com/memoir/glider-pilot-memoir/"
+    },
+    {
+      "title": "EyeOpener Article",
+      "description": "An introduction to the University Soaring Society and our partners, Youth Flight Canada and Toronto Soaring Club.",
+      "url": "https://theeyeopener.com/2023/09/soaring-to-new-heights/"
+    },
+    {
+      "title": "AOPA Article",
+      "description": "A glimpse into our simulator training program and the journey to becoming a licensed glider pilot!",
+      "url": "https://www.aopa.org/news-and-media/all-news/2025/august/flight-training/new-pilot-soaring-to-new-heights"
+    },
+    {
+      "title": "The Thermal Podcast",
+      "description": "Listen to learn about our success at OSTIV!",
+      "url": "https://thethermalpodcast.libsyn.com/the-thermal-episode"
+    }
+  ]
+}

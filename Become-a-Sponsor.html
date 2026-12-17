@@ -16,17 +16,7 @@ layout: null
     <meta name="generator" content="Nicepage 7.13.0, nicepage.com">
     <link rel="icon" href="images/favicon.png">
     {% include typography.html %}
-    <script type="application/ld+json">{
-		"@context": "http://schema.org",
-		"@type": "Organization",
-		"name": "University Soaring Society",
-		"logo": "images/USS-YFC-TSC-MERGED.png",
-		"sameAs": [
-				"https://www.linkedin.com/company/university-soaring-society/posts/?feedView=all",
-				"mailto:uss@mues.ca",
-				"https://www.instagram.com/unisoaringsociety/"
-		]
-}</script>
+    {% include organization.html %}
     <meta name="theme-color" content="#478ac9">
     <meta property="og:title" content="Become a Sponsor">
     <meta property="og:description" content="">
@@ -36,92 +26,52 @@ layout: null
 </head>
   <body data-path-to-root="./" data-include-products="true" class="u-body u-image u-xl-mode" data-lang="en" style="background-position: 50% 50%; background-image: url(&quot;images/9fbf6175-32cf-47e9-9a4a-257b44e8e428.JPG&quot;);">
     {% include navigation.html %}
-    <section class="u-align-center u-clearfix u-image u-shading u-section-1" id="sec-1fa0" data-image-width="4032" data-image-height="3024">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-1" data-animation-name="customAnimationIn" data-animation-duration="1500" data-animation-delay="500"><b>Become a Sponsor</b>
-          <br>
-        </h1>
-        <h3 class="u-align-center u-text u-text-body-alt-color u-text-2"><b>We encourage you to donate to the Youth Flight Education Fund through CanadaHelps. Donations made through CanadaHelps directly benefit student pilots at the USS, while following all CRA guidelines. Please click the link below to donate to the USS through<br></b><b></b>
-          <br><span style="font-weight: 700;"> Alternatively, if you have other inquiries about sponsoring the USS, please send an email to <span class="u-text-palette-1-base">uss@mues.ca.</span> We would be ecstatic to have you help student pilots reach new height in their soaring endeavors.&nbsp;</span>
-          <br>
-        </h3>
-        <p class="u-align-center u-text u-text-3">
-          <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-custom-font u-heading-font u-hover-none u-none u-text-palette-1-base u-btn-1" href="https://www.canadahelps.org/en/charities/youth-flight-canada-education-fund/" target="_blank">Youth Flight Canada&nbsp;</a>
-        </p>
-        <h1 class="u-align-center u-text u-text-body-alt-color u-title u-text-4" data-animation-name="customAnimationIn" data-animation-duration="1500" data-animation-delay="500"><b>Current Sponsors</b>
-          <br>
-        </h1>
+    {% assign content = site.data.sponsors %}
+    <section class="u-align-center u-image u-shading u-section-1" id="sec-1fa0" style="background-image: linear-gradient(#0004, #0004), url('{{ content.cover | remove_first: '/' | escape }}')" >
+      <div class="u-sheet">
+        <h1 class="u-title u-text-body-alt-color"><b>{{ content.heading | escape }}</b></h1>
+        <h3 class="u-text-body-alt-color"><b>{{ content.intro | escape | newline_to_br }}</b></h3>
+        {% assign scheme = content.donationUrl | slice: 0, 8 %}
+        {% if scheme == "https://" %}
+          <a class="uss-donation u-text-palette-1-base" href="{{ content.donationUrl | escape }}" target="_blank" rel="noopener">{{ content.donationLabel | escape }}</a>
+        {% endif %}
+        <h3 class="u-text-body-alt-color"><b>{{ content.inquiry | escape }}
+          <a class="u-text-palette-1-base" href="mailto:{{ site.data.contact.email | escape }}">{{ site.data.contact.email | escape }}</a>.
+          {{ content.closing | escape }}</b></h3>
+        <h1 class="u-title u-text-body-alt-color"><b>{{ content.sponsorsHeading | escape }}</b></h1>
       </div>
     </section>
-    <section class="u-clearfix u-grey-5 u-section-2" id="sec-b039">
-      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-10 u-layout-wrap u-layout-wrap-1">
-          <div class="u-layout" style="">
-            <div class="u-layout-row" style="">
-              <div class="u-container-style u-layout-cell u-left-cell u-size-35 u-size-xs-60 u-layout-cell-1" src="">
-                <div class="u-container-layout u-container-layout-1">
-                  <h2 class="u-align-center u-text u-text-1">
-                    <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base u-btn-1" href="https://www.levelupreality.ca/" target="_blank"> Levelup VR Arcade Toronto</a>
+    <section class="u-align-center u-grey-5 u-section-2" id="sec-b039">
+      <div class="u-sheet">
+        <div class="uss-sponsors">
+          {% for sponsor in content.sponsors %}
+            {% assign scheme = sponsor.url | slice: 0, 8 %}
+            {% assign description = sponsor.description | strip %}
+            <div class="uss-sponsor{% if description != '' %} uss-featured{% endif %}">
+              {% if description != '' %}
+                <div>
+                  <h2>
+                    {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
+                    {{ sponsor.name | escape }}
+                    {% if scheme == "https://" %}</a>{% endif %}
                   </h2>
-                  <p class="u-align-center u-text u-text-2"><b>Levelup Reality VR Arcade is Toronto's top spot for immersive virtual reality, perfect for student groups seeking a fun and unique experience. From social events to team-building, we offer a wide range of VR games that engage all interests. Connect, compete, and create unforgettable memories at Levelup Reality.</b>
-                  </p>
+                  <p><b>{{ description | escape | newline_to_br }}</b></p>
                 </div>
-              </div>
-              <div class="u-align-center u-container-align-center u-container-style u-image u-layout-cell u-right-cell u-size-25 u-size-xs-60 u-image-1" src="" data-image-width="800" data-image-height="354">
-                <div class="u-container-layout u-container-layout-2" src=""></div>
-              </div>
+              {% endif %}
+              {% if scheme == "https://" %}<a href="{{ sponsor.url | escape }}" target="_blank" rel="noopener">{% endif %}
+              <img src="{{ sponsor.logo | remove_first: '/' | escape }}" alt="{{ sponsor.name | escape }}">
+              {% if scheme == "https://" %}</a>{% endif %}
             </div>
-          </div>
+          {% endfor %}
         </div>
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-10 u-layout-wrap u-layout-wrap-2">
-          <div class="u-layout" style="">
-            <div class="u-layout-row" style="">
-              <div class="u-container-style u-layout-cell u-left-cell u-size-29 u-size-xs-60 u-layout-cell-3" src="">
-                <div class="u-container-layout u-container-layout-3">
-                  <img class="u-image u-image-contain u-image-default u-image-2" src="images/cropped-MUES_Horizontal_Purple.png" alt="" data-image-width="1001" data-image-height="314" data-href="https://www.levelupreality.ca/" data-target="_blank">
-                </div>
-              </div>
-              <div class="u-align-center u-container-align-center u-container-style u-layout-cell u-right-cell u-size-31 u-size-xs-60 u-layout-cell-4" src="">
-                <div class="u-container-layout u-container-layout-4" src="">
-                  <img class="u-image u-image-contain u-image-default u-image-3" src="images/logo_Primary-horizontal_Colour-1.png" alt="" data-image-width="1414" data-image-height="480" data-href="https://www.levelupreality.ca/" data-target="_blank">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <img class="u-image u-image-contain u-image-default u-image-4" src="images/Screenshot_2025-02-13_at_3.16.04_PM-removebg-preview.png" alt="" data-image-width="722" data-image-height="208">
-        <div class="custom-expanded data-layout-selected u-clearfix u-gutter-10 u-layout-wrap u-layout-wrap-3">
-          <div class="u-layout" style="">
-            <div class="u-layout-row" style="">
-              <div class="u-align-center u-container-align-center u-container-style u-layout-cell u-left-cell u-size-60 u-size-xs-60 u-layout-cell-5" src="">
-                <div class="u-container-layout u-container-layout-5">
-                  <h1 class="u-text u-text-default u-text-3"> Petersen Turofsky Charitable Foundation<br>
-                    <br>Sutcliffe Family Foundation<br>
-                    <br>Wayne Hewison
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        {% for name in content.names %}
+          <h1>{{ name | escape }}</h1>
+        {% endfor %}
       </div>
     </section>
     
     
     
-    <footer class="u-align-center u-clearfix u-container-align-center u-footer u-grey-80 u-footer" id="sec-53d3"><div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-small-text u-text u-text-variant u-text-1"> 2024 University Soaring Society. All rights reserved.</p>
-        <div class="u-social-icons u-social-icons-1">
-          <a class="u-social-url" title="linkedin" target="_blank" href="https://www.linkedin.com/company/university-soaring-society/posts/?feedView=all"><span class="u-file-icon u-icon u-social-facebook u-social-icon u-icon-1"><img src="images/3536505.png" alt=""></span>
-          </a>
-          <a class="u-social-url" title="Email" target="_blank" href="mailto:uss@mues.ca"><span class="u-file-icon u-icon u-social-icon u-social-twitter u-icon-2"><img src="images/732200.png" alt=""></span>
-          </a>
-          <a class="u-social-url" title="instagram" target="_blank" href="https://www.instagram.com/unisoaringsociety/"><span class="u-icon u-social-icon u-social-instagram u-icon-3"><svg class="u-svg-link" preserveAspectRatio="xMidYMin slice" viewBox="0 0 112 112" style=""><use xlink:href="#svg-d32b"></use></svg><svg class="u-svg-content" viewBox="0 0 112 112" x="0" y="0" id="svg-d32b"><circle fill="currentColor" cx="56.1" cy="56.1" r="55"></circle><path fill="#FFFFFF" d="M55.9,38.2c-9.9,0-17.9,8-17.9,17.9C38,66,46,74,55.9,74c9.9,0,17.9-8,17.9-17.9C73.8,46.2,65.8,38.2,55.9,38.2
-z M55.9,66.4c-5.7,0-10.3-4.6-10.3-10.3c-0.1-5.7,4.6-10.3,10.3-10.3c5.7,0,10.3,4.6,10.3,10.3C66.2,61.8,61.6,66.4,55.9,66.4z"></path><path fill="#FFFFFF" d="M74.3,33.5c-2.3,0-4.2,1.9-4.2,4.2s1.9,4.2,4.2,4.2s4.2-1.9,4.2-4.2S76.6,33.5,74.3,33.5z"></path><path fill="#FFFFFF" d="M73.1,21.3H38.6c-9.7,0-17.5,7.9-17.5,17.5v34.5c0,9.7,7.9,17.6,17.5,17.6h34.5c9.7,0,17.5-7.9,17.5-17.5V38.8
-C90.6,29.1,82.7,21.3,73.1,21.3z M83,73.3c0,5.5-4.5,9.9-9.9,9.9H38.6c-5.5,0-9.9-4.5-9.9-9.9V38.8c0-5.5,4.5-9.9,9.9-9.9h34.5
-c5.5,0,9.9,4.5,9.9,9.9V73.3z"></path></svg></span>
-          </a>
-        </div>
-      </div></footer>
+    {% include footer.html %}
   
 </body></html>

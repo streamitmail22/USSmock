@@ -1,0 +1,38 @@
+{
+  "heading": "Become a Sponsor",
+  "cover": "/images/Screenshot2024-11-01at1.02.54AM.png",
+  "intro": "We encourage you to donate to the Youth Flight Education Fund through CanadaHelps. Donations made through CanadaHelps directly benefit student pilots at the USS, while following all CRA guidelines. Please click the link below to donate to the USS through",
+  "donationLabel": "Youth Flight Canada",
+  "donationUrl": "https://www.canadahelps.org/en/charities/youth-flight-canada-education-fund/",
+  "inquiry": "Alternatively, if you have other inquiries about sponsoring the USS, please send an email to",
+  "closing": "We would be ecstatic to have you help student pilots reach new height in their soaring endeavors.",
+  "sponsorsHeading": "Current Sponsors",
+  "sponsors": [
+    {
+      "name": "Levelup VR Arcade Toronto",
+      "logo": "/images/LevelupLogoLandscapeTransparent.png",
+      "url": "https://www.levelupreality.ca/",
+      "description": "Levelup Reality VR Arcade is Toronto's top spot for immersive virtual reality, perfect for student groups seeking a fun and unique experience. From social events to team-building, we offer a wide range of VR games that engage all interests. Connect, compete, and create unforgettable memories at Levelup Reality."
+    },
+    {
+      "name": "MUES",
+      "logo": "/images/cropped-MUES_Horizontal_Purple.png",
+      "url": ""
+    },
+    {
+      "name": "TMSU",
+      "logo": "/images/logo_Primary-horizontal_Colour-1.png",
+      "url": ""
+    },
+    {
+      "name": "Youth Flight Canada",
+      "logo": "/images/Screenshot_2025-02-13_at_3.16.04_PM-removebg-preview.png",
+      "url": ""
+    }
+  ],
+  "names": [
+    "Petersen Turofsky Charitable Foundation",
+    "Sutcliffe Family Foundation",
+    "Wayne Hewison"
+  ]
+}
